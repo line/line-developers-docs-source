@@ -119,3 +119,5 @@ For this reason, if you suspect that your revocable channel access token has bee
 
 - [Revoke channel access token v2.1](https://developers.line.biz/en/reference/messaging-api/#revoke-channel-access-token-v2-1)
 - [Revoke short-lived or long-lived channel access token](https://developers.line.biz/en/reference/messaging-api/#revoke-longlived-or-shortlived-channel-access-token)
+
+For more information, see [Respond to suspected channel credential leaks](https://developers.line.biz/en/docs/basics/responding-to-credential-leaks/).

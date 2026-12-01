@@ -119,3 +119,5 @@
 
 - [チャネルアクセストークンv2.1を取り消す](https://developers.line.biz/ja/reference/messaging-api/#revoke-channel-access-token-v2-1)
 - [短期または長期のチャネルアクセストークンを取り消す](https://developers.line.biz/ja/reference/messaging-api/#revoke-longlived-or-shortlived-channel-access-token)
+
+対応方法について詳しくは、「[チャネルの認証情報の漏えいが疑われる場合の対応](https://developers.line.biz/ja/docs/basics/responding-to-credential-leaks/)」を参照してください。

@@ -40,6 +40,8 @@ Issuing a new channel secret invalidates the current channel secret. Before reis
 
 The LINE Platform will not reissue a channel secret without the developer's consent.
 
+For more information about responding to a suspected channel secret leak, see [Respond to suspected channel credential leaks](https://developers.line.biz/en/docs/basics/responding-to-credential-leaks/) in the LINE Platform basics.
+
 ## How signature verification works 
 
 Signature verification means that both the webhook sender (the LINE Platform) and the receiver (the bot server operated by the developer) perform a calculation using the same hash key, and verify the legitimacy of the webhook by checking that the resulting signature matches.
