@@ -33,7 +33,7 @@ curl -v -X POST https://api.line.me/v2/bot/coupon \
 '
 {
   "title": "友だち限定クーポン",
-  "description": "- クーポンを使用するには、この画面をスタッフに提示してください。\n- 使用済みのクーポンはご利用になれません。また、お客さまの操作で誤って「使用済み」にしてしまった場合も利用できなくなります。\n- 本クーポンは有効期間に関わらず、予告なく変更されたり、終了したりする場合があります。",
+  "description": "- クーポンを使用するには、この画面をスタッフに提示してください。\n- 使用済みのクーポンはご利用になれません。また、お客さまの操作で誤って「使用済み」にしてしまった場合も利用できなくなります。\n- 本クーポンは利用期間に関わらず、予告なく変更されたり、終了したりする場合があります。",
   "reward": {
     "type": "discount",
     "priceInfo": {
@@ -53,6 +53,58 @@ curl -v -X POST https://api.line.me/v2/bot/coupon \
 }'
 ```
 
+クーポンを作成する際は、リクエストボディの`acquisitionCondition.type`を`lottery`にして「抽選形式で当選したユーザーのみ獲得できる」という獲得条件を設けたり、[リワードオブジェクト](https://developers.line.biz/ja/reference/messaging-api/#create-coupon-reward-object)（`reward`）で「50%割引」や「100円キャッシュバック」といった特典を細かく設定したりできます。
+
+詳しくは、『Messaging APIリファレンス』の「[クーポンを作成する](https://developers.line.biz/ja/reference/messaging-api/#create-coupon)」を参照してください。
+
+### クーポンの利用期間を設定する 
+
+クーポンの利用期間は、クーポンの作成時に次の3通りで設定できます。
+
+1. 「2030年8月31日まで使える」のように、利用期間の終了日時（`endTimestamp`）を指定する
+1. 「獲得した日の2週間後まで使える」のように、ユーザーがクーポンを獲得した日を基準として、利用期間が終了する日までの日数（`expirationDay`）を指定する
+1. 「クーポンは2030年12月31日まで獲得できて、獲得した日の7日後まで使える」のように、獲得期限（`acquireEndTimestamp`）を設けた上で、ユーザーがクーポンを獲得した日を基準として、利用期間が終了する日までの日数（`expirationDay`）を指定する
+
+たとえば、方法3のように2030年12月31日まで獲得できて、獲得した日の7日後まで使えるクーポンは、次のリクエストで作成できます。
+
+```sh
+curl -v -X POST https://api.line.me/v2/bot/coupon \
+-H 'Authorization: Bearer {channel access token}' \
+-H 'Content-Type: application/json' \
+-d '
+{
+  "title": "友だち限定クーポン",
+  "description": "クーポンを使用するには、この画面をスタッフに提示してください。",
+  "reward": {
+    "type": "discount",
+    "priceInfo": {
+      "type": "fixed",
+      "fixedAmount": 100
+    }
+  },
+  "acquisitionCondition": {
+    "type": "normal"
+  },
+  "startTimestamp": 0,
+  "acquireEndTimestamp": 1924959599,
+  "expirationDay": 7,
+  "imageUrl": "https://developers.line.biz/media/messaging-api/coupon/sample-coupon-image-100-yen-off.jpg",
+  "timezone": "ASIA_TOKYO",
+  "visibility": "UNLISTED",
+  "maxUseCountPerTicket": 1
+}'
+```
+
+なお、獲得や利用に期限を設けないクーポンも作成可能です。獲得期限と利用期限のどちらも設定しない場合は、`endTimestamp`、`acquireEndTimestamp`、`expirationDay`をすべて省略してください。
+
+### 作成したクーポンは修正できません 
+
+作成したクーポンは、後から内容を修正できません。クーポンの内容を変更したい場合は、[クーポンを終了](https://developers.line.biz/ja/docs/messaging-api/send-coupons-to-users/#discontinue-coupon)させて、新たに作成しなおしてください。
+
+なお、LINE Official Account Managerを使ってクーポンを作成する場合は、「下書き」の状態で保存できますが、Messaging APIでクーポンを作成するときは「下書き」状態にはできません。
+
+### 作成したクーポンのIDを確認する 
+
 クーポンを作成すると、レスポンスでクーポンIDが返されます。
 
 ```json
@@ -61,17 +113,7 @@ curl -v -X POST https://api.line.me/v2/bot/coupon \
 }
 ```
 
-クーポンを作成する際は、リクエストボディの`acquisitionCondition.type`を`lottery`にして「抽選形式で当選したユーザーのみ獲得できる」という獲得条件を設けたり、[リワードオブジェクト](https://developers.line.biz/ja/reference/messaging-api/#create-coupon-reward-object)（`reward`）で「50%割引」や「100円キャッシュバック」といった特典を細かく設定したりできます。
-
-詳しくは、『Messaging APIリファレンス』の「[クーポンを作成する](https://developers.line.biz/ja/reference/messaging-api/#create-coupon)」を参照してください。
-
 クーポンを作成したら、続いて[クーポンを送信する](https://developers.line.biz/ja/docs/messaging-api/send-coupons-to-users/#send-coupon)手順に進みます。
-
-### 作成したクーポンは修正できません 
-
-作成したクーポンは、後から内容を修正できません。クーポンの内容を変更したい場合は、[クーポンを終了](https://developers.line.biz/ja/docs/messaging-api/send-coupons-to-users/#discontinue-coupon)させて、新たに作成しなおしてください。
-
-なお、LINE Official Account Managerを使ってクーポンを作成する場合は、「下書き」の状態で保存できますが、Messaging APIでクーポンを作成するときは「下書き」状態にはできません。
 
 ## クーポンを送信する 
 
@@ -100,13 +142,13 @@ curl -v -X POST https://api.line.me/v2/bot/message/broadcast \
 - [ナローキャストメッセージ](https://developers.line.biz/ja/reference/messaging-api/#send-narrowcast-message)
 - [応答メッセージ](https://developers.line.biz/ja/reference/messaging-api/#send-reply-message)
 
-ユーザーは届いたクーポンを開いて獲得することで、有効期間内にクーポンを使用できます。
+ユーザーは届いたクーポンを開いて獲得することで、利用期間内にクーポンを使用できます。
 
 ![](https://developers.line.biz/media/messaging-api/coupon/coupon-message-ja.webp)
 
 ## クーポンを終了する 
 
-クーポンは、作成時に指定した有効期間を過ぎると自動的に終了しますが、有効期間中に「[クーポンを終了する](https://developers.line.biz/ja/reference/messaging-api/#discontinue-coupon)」エンドポイントを用いて手動で終了させることもできます。
+クーポンは、クーポン自体の利用終了日時（`endTimestamp`）を過ぎると自動的に終了しますが、公開中に「[クーポンを終了する](https://developers.line.biz/ja/reference/messaging-api/#discontinue-coupon)」エンドポイントを用いて手動で終了させることもできます。
 
 ```sh
 curl -v -X PUT https://api.line.me/v2/bot/coupon/01JYNW8JMQVFBNWF1APF8Z3FS7/close \
@@ -116,7 +158,7 @@ curl -v -X PUT https://api.line.me/v2/bot/coupon/01JYNW8JMQVFBNWF1APF8Z3FS7/clos
 
 クーポンを終了させると、すでにクーポンをメッセージとして受信していたユーザーがクーポンを獲得できなくなると共に、そのクーポンを獲得済みのユーザーも利用できなくなります。
 
-終了したクーポンを再び有効にすることはできません。
+終了したクーポンを再び利用可能な状態に戻すことはできません。
 
 詳しくは、『Messaging APIリファレンス』の「[クーポンを終了する](https://developers.line.biz/ja/reference/messaging-api/#discontinue-coupon)」を参照してください。
 
@@ -146,14 +188,14 @@ curl -v -X GET https://api.line.me/v2/bot/coupon \
 }
 ```
 
-クエリパラメータの`status`を用いて、有効なクーポンのみ、あるいは終了したクーポンのみを取得することもできます。詳しくは、『Messaging APIリファレンス』の「[クーポンの一覧を取得する](https://developers.line.biz/ja/reference/messaging-api/#get-coupons-list)」を参照してください。
+クエリパラメータの`status`を用いて、公開済みのクーポンのみ、あるいは終了したクーポンのみを取得することもできます。詳しくは、『Messaging APIリファレンス』の「[クーポンの一覧を取得する](https://developers.line.biz/ja/reference/messaging-api/#get-coupons-list)」を参照してください。
 
 ## クーポンの詳細を確認する 
 
 「[クーポンの詳細を取得する](https://developers.line.biz/ja/reference/messaging-api/#get-coupon)」エンドポイントを使うと、クーポンIDを指定して特定のクーポンの詳細を確認できます。
 
 ```sh
-curl -v -X GET https://api.line.me/v2/bot/coupon/01JYNW8JMQVFBNWF1APF8Z3FS7 \
+curl -v -X GET https://api.line.me/v2/bot/coupon/01K0B456W5Y6SBD3YH74YM6QE6 \
 -H 'Authorization: Bearer {channel access token}'
 ```
 
@@ -163,7 +205,7 @@ Messaging APIで作成したクーポンだけでなく、LINE Official Account 
 {
   "couponId": "01K0B456W5Y6SBD3YH74YM6QE6",
   "title": "友だち限定クーポン",
-  "description": "- クーポンを使用するには、この画面をスタッフに提示してください。\n- 使用済みのクーポンはご利用になれません。また、お客さまの操作で誤って「使用済み」にしてしまった場合も利用できなくなります。\n- 本クーポンは有効期間に関わらず、予告なく変更されたり、終了したりする場合があります。",
+  "description": "- クーポンを使用するには、この画面をスタッフに提示してください。\n- 使用済みのクーポンはご利用になれません。また、お客さまの操作で誤って「使用済み」にしてしまった場合も利用できなくなります。\n- 本クーポンは利用期間に関わらず、予告なく変更されたり、終了したりする場合があります。",
   "acquisitionCondition": {
     "type": "lottery",
     "lotteryProbability": 50,
@@ -171,6 +213,7 @@ Messaging APIで作成したクーポンだけでなく、LINE Official Account 
   },
   "startTimestamp": 1752678000,
   "endTimestamp": 1924959540,
+  "acquireEndTimestamp": 1924959540,
   "timezone": "ASIA_TOKYO",
   "couponCode": "COUPONCODE123456",
   "maxUseCountPerTicket": 1,

@@ -14490,7 +14490,7 @@ Creates a coupon.
 
 Coupons aren't automatically sent to users just by creating them. You need to send the created coupon as a message. For more information, see [Steps to send coupons using the Messaging API](https://developers.line.biz/en/docs/messaging-api/send-coupons-to-users/#send-coupons-using-messaging-api) in the Messaging API documentation.
 
-You can create up to 5,000 valid coupons.
+The combined limit for draft (`DRAFT`) and published (`RUNNING`) coupons is 5,000.
 
 _Example request_
 
@@ -14504,7 +14504,7 @@ curl -v -X POST https://api.line.me/v2/bot/coupon \
 '
 {
   "title": "Friends-only coupon",
-  "description": "- To redeem your coupon, present this screen at checkout.\n- Redeemable once only, even if previously redeemed only unintentionally by the customer.\n- The validity period of this coupon may change or it may be canceled without notice.",
+  "description": "- To redeem your coupon, present this screen at checkout.\n- Redeemable once only, even if previously redeemed only unintentionally by the customer.\n- This coupon may be changed or discontinued without notice, regardless of its validity period.",
   "reward": {
     "type": "discount",
     "priceInfo": {
@@ -14605,6 +14605,7 @@ Number
 
 Specify the coupon winning probability (%) as an integer from 1 to 99.\
 For example, if you specify 50, the winning probability will be 50%.
+
 Required when `acquisitionCondition.type` is `lottery`.
 
 <!-- parameter end -->
@@ -14638,19 +14639,40 @@ startTimestamp
 
 Number
 
-Start date and time of the coupon validity period.\
+Date and time when users can start acquiring and using the coupon.\
 Specify in UNIX time (in seconds).
 
 <!-- parameter end -->
-<!-- parameter start (props: required) -->
+<!-- parameter start (props: optional) -->
 
 endTimestamp
 
 Number
 
-End date and time of the coupon validity period.\
-Specify in UNIX time (in seconds).\
-You cannot specify a date and time before the current date and time or before the start date and time.
+End date and time of the coupon validity period. The claim period and validity period both end at the date and time specified in `endTimestamp`.\
+Specify a UNIX timestamp (in seconds) that is later than both the current time and `startTimestamp`.\
+You can't specify `endTimestamp` together with `acquireEndTimestamp` or `expirationDay`.
+
+<!-- parameter end -->
+<!-- parameter start (props: optional) -->
+
+acquireEndTimestamp
+
+Number
+
+End date and time of the claim period.\
+Specify a UNIX timestamp (in seconds) that is later than the current time and at or after `startTimestamp`.\
+If you specify `acquireEndTimestamp`, you must also use `expirationDay` to specify how many days after acquisition users can use the coupon.
+
+<!-- parameter end -->
+<!-- parameter start (props: optional) -->
+
+expirationDay
+
+Number
+
+Number of days from the acquisition date to the last day of the coupon's validity period. Specify this number as an integer from 1 to 365.\
+Users can use the coupon until 23:59:59 on the day that falls the specified number of days after the acquisition date, in the time zone set by `timezone`.
 
 <!-- parameter end -->
 <!-- parameter start (props: required) -->
@@ -14659,7 +14681,7 @@ timezone
 
 String
 
-The timezone is used as the basis for the validity period.\
+The time zone used for the claim period and validity period.\
 Specify one of the following values:
 
 - `ETC_GMT_MINUS_12`: (UTC-12:00) Etc/GMT-12
@@ -14995,7 +15017,7 @@ Returns the following HTTP status code and an error response:
 
 | Code | Description |
 | --- | --- |
-| `400` | Couldn't create a coupon. Consider these reasons:<ul><li>An invalid coupon type is specified.</li><li>The maximum number of valid coupons (maximum 5,000) has been reached.</li><li>A property that does not match `priceInfo.type` is specified in the reward object.</li></ul> |
+| `400` | Couldn't create a coupon. Consider these reasons:<ul><li>An invalid coupon type is specified.</li><li>The combined number of draft and published coupons has reached the limit of 5,000.</li><li>A property that does not match `priceInfo.type` is specified in the reward object.</li><li>The combination of properties for the claim and usage deadlines is invalid.</li></ul> |
 
 For more information, see [Status codes](https://developers.line.biz/en/reference/messaging-api/#status-codes) and [Error responses](https://developers.line.biz/en/reference/messaging-api/#error-responses) in the [Common specifications](https://developers.line.biz/en/reference/messaging-api/#common-specifications) section.
 
@@ -15026,7 +15048,7 @@ _Example error response_
   ]
 }
 
-// When the number of valid coupons exceeds the limit
+// When creating another coupon would exceed the combined limit for draft and published coupons
 {
   "message": "The request body has 1 error(s)",
   "details": [
@@ -15059,7 +15081,7 @@ Discontinues the specified coupon.
 
 Once a coupon is discontinued, users who have already received it as a message will no longer be able to get it, and users who have already obtained it will no longer be able to use it.
 
-Discontinued coupons can't be reactivated.
+Once a coupon ends, you can't make it available for use again.
 
 _Example request_
 
@@ -15169,7 +15191,7 @@ _Example error response_
 
 Endpoint: `GET` `https://api.line.me/v2/bot/coupon`
 
-Get a list of coupons, including the coupon ID and coupon title. You can also get only valid coupons or only discontinued coupons.
+Get a list of coupons, including the coupon ID and coupon title. You can also get only published coupons or only coupons that have ended.
 
 This coupon list includes coupons created using both the Messaging API and [LINE Official Account Manager](https://manager.line.biz/). You can view the same list in LINE Official Account Manager.
 
@@ -15179,7 +15201,7 @@ _Example request_
 
 ```sh
 curl -v -X GET https://api.line.me/v2/bot/coupon \
--H 'Authorization: Bearer {channel access token}'
+-H 'Authorization: Bearer {channel access token}' \
 -d 'limit=100' \
 -d 'status=DRAFT,RUNNING' \
 -G
@@ -15233,8 +15255,8 @@ status
 The status of the coupon(s) to return. If omitted, coupons with all statuses will be included.
 
 - `DRAFT`: Draft saved coupon.
-- `RUNNING`: Upcoming or valid coupon.
-- `CLOSED`: Expired or discontinued coupon.
+- `RUNNING`: A published coupon. This also includes a coupon whose claim deadline has passed while the usage deadline for the coupon itself (`endTimestamp`) is still in the future, as well as a coupon whose claim period hasn't started yet.
+- `CLOSED`: The usage deadline for the coupon itself (`endTimestamp`) has passed, or the coupon has been discontinued.
 
 If you specify multiple parameters, the OR condition is used.
 
@@ -15377,7 +15399,7 @@ _Example request_
 <!-- tab start `shell` -->
 
 ```sh
-curl -v -X GET https://api.line.me/v2/bot/coupon/01JYNW8JMQVFBNWF1APF8Z3FS7 \
+curl -v -X GET https://api.line.me/v2/bot/coupon/01M8TG8FA0Y6SBD3YH74YM6QE6 \
 -H 'Authorization: Bearer {channel access token}'
 ```
 
@@ -15517,7 +15539,7 @@ startTimestamp
 
 Number
 
-Start date and time of the coupon validity period in UNIX time (in seconds).
+Date and time when users can start acquiring and using the coupon, in UNIX time (in seconds).
 
 <!-- parameter end -->
 <!-- parameter start -->
@@ -15526,7 +15548,31 @@ endTimestamp
 
 Number
 
-End date and time of the coupon validity period in UNIX time (in seconds).
+End date and time for the coupon itself, in UNIX time (in seconds).
+
+- If you specified a fixed usage deadline when creating the coupon, the response returns that date and time.
+- If you specified a claim deadline (`acquireEndTimestamp`) and the number of days the coupon can be used after acquisition (`expirationDay`), the response returns 23:59:59 on the day that falls the specified number of days after the claim deadline date, in the time zone set by `timezone`.
+- For a coupon with no usage deadline, the response returns `253402268399`, the latest date and time that can be represented with a four-digit year in UTC+9.
+
+<!-- parameter end -->
+<!-- parameter start (props: annotation="Not always included") -->
+
+acquireEndTimestamp
+
+Number
+
+End date and time of the claim period, in UNIX time (in seconds).\
+If you specified a fixed deadline, this is the same date and time as `endTimestamp`. If no claim deadline is set, this property is omitted.
+
+<!-- parameter end -->
+<!-- parameter start (props: annotation="Not always included") -->
+
+expirationDay
+
+Number
+
+Number of days from the acquisition date to the last day of the coupon's validity period. A user's coupon expires at 23:59:59 on the day that falls this many days after the acquisition date, in the time zone set by `timezone`.\
+If no number of days after acquisition is set, this property is omitted.
 
 <!-- parameter end -->
 <!-- parameter start -->
@@ -15535,7 +15581,7 @@ timezone
 
 String
 
-The timezone is used as the basis for the validity period.\
+The time zone used for the claim period and validity period.\
 One of these values:
 
 - `ETC_GMT_MINUS_12`: (UTC-12:00) Etc/GMT-12
@@ -15641,8 +15687,8 @@ status
 The status of the coupon.
 
 - `DRAFT`: Draft saved coupon.
-- `RUNNING`: Upcoming or valid coupon.
-- `CLOSED`: Expired or discontinued coupon.
+- `RUNNING`: A published coupon. This status is returned until the usage deadline for the coupon itself (`endTimestamp`) passes or the coupon is discontinued, even if users can't acquire the coupon yet.
+- `CLOSED`: The usage deadline for the coupon itself (`endTimestamp`) has passed, or the coupon has been discontinued.
 
 <!-- parameter end -->
 <!-- parameter start -->
@@ -15661,16 +15707,18 @@ _Example response_
 
 ```json
 {
-  "couponId": "01K0B456W5Y6SBD3YH74YM6QE6",
+  "couponId": "01M8TG8FA0Y6SBD3YH74YM6QE6",
   "title": "Friends-only coupon",
-  "description": "- To redeem your coupon, present this screen at checkout.\n- Redeemable once only, even if previously redeemed only unintentionally by the customer.\n- The validity period of this coupon may change or it may be canceled without notice.",
+  "description": "- To redeem your coupon, present this screen at checkout.\n- Redeemable once only, even if previously redeemed only unintentionally by the customer.\n- This coupon may be changed or discontinued without notice, regardless of its validity period.",
   "acquisitionCondition": {
     "type": "lottery",
     "lotteryProbability": 50,
     "maxAcquireCount": -1
   },
-  "startTimestamp": 1752678000,
-  "endTimestamp": 1924959540,
+  "startTimestamp": 1796223600,
+  "endTimestamp": 1925564399,
+  "acquireEndTimestamp": 1924959599,
+  "expirationDay": 7,
   "timezone": "ASIA_TOKYO",
   "couponCode": "COUPONCODE123456",
   "maxUseCountPerTicket": 1,
@@ -15687,7 +15735,7 @@ _Example response_
   "imageUrl": "https://oa-coupon.line-scdn-dev.net/0h9gbUqRVkZkhfLHhXMLYZHwdyaCosWGBAPFR7cD5tZidsTnofYDVfezt-ZAR3YER9OzRfK35XZwR6TH5uYDF2TnJ-cBNyfURpPRl2RSFSXQc0TiJhYCFiXiZ8XXk0",
   "usageCondition": "Usable for payments of 1,000 yen or more",
   "status": "RUNNING",
-  "createdTimestamp": 1752720120
+  "createdTimestamp": 1796185800
 }
 ```
 

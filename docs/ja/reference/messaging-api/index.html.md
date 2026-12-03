@@ -14491,7 +14491,7 @@ Endpoint: `POST` `https://api.line.me/v2/bot/coupon`
 
 クーポンは作成しただけではユーザーには配布されません。作成したクーポンをメッセージとして送信する必要があります。詳しくは、『Messaging APIドキュメント』の「[Messaging APIでクーポンを送る手順](https://developers.line.biz/ja/docs/messaging-api/send-coupons-to-users/#send-coupons-using-messaging-api)」を参照してください。
 
-有効なクーポンを最大5,000件作成できます。
+クーポンは、下書き（`DRAFT`）と公開済み（`RUNNING`）を合わせて最大5,000件作成できます。
 
 _リクエストの例_
 
@@ -14505,7 +14505,7 @@ curl -v -X POST https://api.line.me/v2/bot/coupon \
 '
 {
   "title": "友だち限定クーポン",
-  "description": "- クーポンを使用するには、この画面をスタッフに提示してください。\n- 使用済みのクーポンはご利用になれません。また、お客さまの操作で誤って「使用済み」にしてしまった場合も利用できなくなります。\n- 本クーポンは有効期間に関わらず、予告なく変更されたり、終了したりする場合があります。",
+  "description": "- クーポンを使用するには、この画面をスタッフに提示してください。\n- 使用済みのクーポンはご利用になれません。また、お客さまの操作で誤って「使用済み」にしてしまった場合も利用できなくなります。\n- 本クーポンは利用期間に関わらず、予告なく変更されたり、終了したりする場合があります。",
   "reward": {
     "type": "discount",
     "priceInfo": {
@@ -14639,19 +14639,40 @@ startTimestamp
 
 Number
 
-クーポンの有効期間の開始日時。\
+クーポンを獲得および利用できるようになる日時。\
 UNIX時間（秒）で指定します。
 
 <!-- parameter end -->
-<!-- parameter start (props: required) -->
+<!-- parameter start (props: optional) -->
 
 endTimestamp
 
 Number
 
-クーポンの有効期間の終了日時。\
-UNIX時間（秒）で指定します。\
-現在日時よりも前、あるいは開始日時よりも前の日時は指定できません。
+クーポンの利用期間が終了する日時。`endTimestamp`で指定した日時に、クーポンの獲得および利用の期間が終了します。\
+現在日時と`startTimestamp`の両方より後の日時を、UNIX時間（秒）で指定します。\
+`endTimestamp`は`acquireEndTimestamp`や`expirationDay`と同時に指定できません。
+
+<!-- parameter end -->
+<!-- parameter start (props: optional) -->
+
+acquireEndTimestamp
+
+Number
+
+クーポンの獲得期限。\
+現在日時より後、かつ`startTimestamp`以降の日時を、UNIX時間（秒）で指定します。\
+`acquireEndTimestamp`を指定する場合は、獲得から何日後までクーポンを利用可能かを`expirationDay`で指定する必要があります。
+
+<!-- parameter end -->
+<!-- parameter start (props: optional) -->
+
+expirationDay
+
+Number
+
+クーポンを獲得した日から数えて、利用期間の終了日までの日数。クーポンを獲得した日から何日後まで利用可能かを1〜365の整数で指定します。\
+`timezone`を基準として、獲得日から指定の日数が経過した日の23:59:59までクーポンが利用可能となります。
 
 <!-- parameter end -->
 <!-- parameter start (props: required) -->
@@ -14660,7 +14681,7 @@ timezone
 
 String
 
-有効期間の基準となるタイムゾーン。\
+獲得期間と利用期間の基準となるタイムゾーン。\
 以下のいずれかの値を指定します。
 
 - `ETC_GMT_MINUS_12`：（UTC-12:00） Etc/GMT-12
@@ -14996,7 +15017,7 @@ _レスポンスの例_
 
 | コード | 説明 |
 | --- | --- |
-| `400` | クーポンを作成できませんでした。次のような理由が考えられます。<ul><li>無効なクーポンタイプが指定されている。</li><li>有効なクーポンの数が上限（最大5,000件）に達した。</li><li>リワードオブジェクトで`priceInfo.type`と一致しないプロパティが指定されている。</li></ul> |
+| `400` | クーポンを作成できませんでした。次のような理由が考えられます。<ul><li>無効なクーポンタイプが指定されている。</li><li>下書きと公開済みのクーポンの合計が上限（最大5,000件）に達した。</li><li>リワードオブジェクトで`priceInfo.type`と一致しないプロパティが指定されている。</li><li>獲得期限と利用期限のプロパティの組み合わせが無効。</li></ul> |
 
 詳しくは、[共通仕様](https://developers.line.biz/ja/reference/messaging-api/#common-specifications)の「[ステータスコード](https://developers.line.biz/ja/reference/messaging-api/#status-codes)」および「[エラーレスポンス](https://developers.line.biz/ja/reference/messaging-api/#error-responses)」を参照してください。
 
@@ -15027,7 +15048,7 @@ _エラーレスポンスの例_
   ]
 }
 
-// 有効なクーポンの数が上限を超えた場合
+// 下書きと公開済みのクーポンの合計が上限を超えた場合
 {
   "message": "The request body has 1 error(s)",
   "details": [
@@ -15060,7 +15081,7 @@ Endpoint: `PUT` `https://api.line.me/v2/bot/coupon/{couponId}/close`
 
 クーポンを終了させると、すでにクーポンをメッセージとして受信していたユーザーがクーポンを獲得できなくなると共に、そのクーポンを獲得済みのユーザーも利用できなくなります。
 
-終了したクーポンを再び有効にすることはできません。
+終了したクーポンを再び利用可能な状態に戻すことはできません。
 
 _リクエストの例_
 
@@ -15170,7 +15191,7 @@ _エラーレスポンスの例_
 
 Endpoint: `GET` `https://api.line.me/v2/bot/coupon`
 
-クーポンの一覧（クーポンIDとクーポン名）を取得するAPIです。有効なクーポンのみ、あるいは終了したクーポンのみを取得することもできます。
+クーポンの一覧（クーポンIDとクーポン名）を取得するAPIです。公開済みのクーポンのみ、あるいは終了したクーポンのみを取得することもできます。
 
 このクーポンの一覧には、Messaging APIで作成したクーポンだけでなく、[LINE Official Account Manager](https://manager.line.biz/)で作成したクーポンも含まれており、同じ一覧がLINE Official Account Managerでも確認できます。
 
@@ -15180,7 +15201,7 @@ _リクエストの例_
 
 ```sh
 curl -v -X GET https://api.line.me/v2/bot/coupon \
--H 'Authorization: Bearer {channel access token}'
+-H 'Authorization: Bearer {channel access token}' \
 -d 'limit=100' \
 -d 'status=DRAFT,RUNNING' \
 -G
@@ -15234,8 +15255,8 @@ status
 取得するクーポンのステータス。省略した場合は、すべてのステータスのクーポンを取得対象とします。
 
 - `DRAFT`：下書き保存されたクーポン。
-- `RUNNING`：有効期間前、または有効期間中のクーポン。
-- `CLOSED`：期限切れ、または終了したクーポン。
+- `RUNNING`：公開済みのクーポン。獲得期限は過ぎているがクーポン自体の利用終了日時（`endTimestamp`）はまだ迎えていないクーポン、および獲得開始前のクーポンも含まれます。
+- `CLOSED`：クーポン自体の利用終了日時（`endTimestamp`）を過ぎたか、終了したクーポン。
 
 複数のパラメータを指定した場合、OR条件となります。
 
@@ -15378,7 +15399,7 @@ _リクエストの例_
 <!-- tab start `shell` -->
 
 ```sh
-curl -v -X GET https://api.line.me/v2/bot/coupon/01JYNW8JMQVFBNWF1APF8Z3FS7 \
+curl -v -X GET https://api.line.me/v2/bot/coupon/01M8TG8FA0Y6SBD3YH74YM6QE6 \
 -H 'Authorization: Bearer {channel access token}'
 ```
 
@@ -15518,7 +15539,7 @@ startTimestamp
 
 Number
 
-クーポンの有効期間の開始日時。UNIX時間（秒）です。
+クーポンを獲得および利用できるようになる日時。UNIX時間（秒）です。
 
 <!-- parameter end -->
 <!-- parameter start -->
@@ -15527,7 +15548,31 @@ endTimestamp
 
 Number
 
-クーポンの有効期間の終了日時。UNIX時間（秒）です。
+クーポン自体の利用終了日時。UNIX時間（秒）です。
+
+- クーポン作成時に固定の利用期限を指定した場合は、その日時が返ります。
+- クーポンの獲得期限（`acquireEndTimestamp`）と獲得後に利用できる日数（`expirationDay`）を指定した場合は、`timezone`を基準として、獲得期限の日付から指定日数が経過した日の23:59:59が返ります。
+- 利用期限がないクーポンの場合は、UTC+9において4桁の西暦で表せる最大の日時（`253402268399`）が返ります。
+
+<!-- parameter end -->
+<!-- parameter start (props: annotation="含まれないことがあります") -->
+
+acquireEndTimestamp
+
+Number
+
+クーポンを獲得できる期限。UNIX時間（秒）です。\
+固定の期限を指定した場合は、`endTimestamp`と同じ日時になります。獲得期限が設定されていない場合、このプロパティは省略されます。
+
+<!-- parameter end -->
+<!-- parameter start (props: annotation="含まれないことがあります") -->
+
+expirationDay
+
+Number
+
+クーポンを獲得した日から数えて、利用期間の終了日までの日数。ユーザーごとの利用期限は、`timezone`を基準として、獲得日からこの日数が経過した日の23:59:59です。\
+獲得後に利用できる日数が設定されていない場合、このプロパティは省略されます。
 
 <!-- parameter end -->
 <!-- parameter start -->
@@ -15536,7 +15581,7 @@ timezone
 
 String
 
-有効期間の基準となるタイムゾーン。\
+獲得期間と利用期間の基準となるタイムゾーン。\
 以下のいずれかの値が含まれます。
 
 - `ETC_GMT_MINUS_12`：（UTC-12:00） Etc/GMT-12
@@ -15642,8 +15687,8 @@ status
 クーポンのステータス。
 
 - `DRAFT`：下書き保存されたクーポン。
-- `RUNNING`：有効期間前、または有効期間中のクーポン。
-- `CLOSED`：期限切れ、または終了したクーポン。
+- `RUNNING`：公開済みのクーポン。獲得開始前も含め、クーポン自体の利用終了日時（`endTimestamp`）を過ぎるか、クーポンを終了するまで、このステータスが返ります。
+- `CLOSED`：クーポン自体の利用終了日時（`endTimestamp`）を過ぎたか、終了したクーポン。
 
 <!-- parameter end -->
 <!-- parameter start -->
@@ -15662,16 +15707,18 @@ _レスポンスの例_
 
 ```json
 {
-  "couponId": "01K0B456W5Y6SBD3YH74YM6QE6",
+  "couponId": "01M8TG8FA0Y6SBD3YH74YM6QE6",
   "title": "友だち限定クーポン",
-  "description": "- クーポンを使用するには、この画面をスタッフに提示してください。\n- 使用済みのクーポンはご利用になれません。また、お客さまの操作で誤って「使用済み」にしてしまった場合も利用できなくなります。\n- 本クーポンは有効期間に関わらず、予告なく変更されたり、終了したりする場合があります。",
+  "description": "- クーポンを使用するには、この画面をスタッフに提示してください。\n- 使用済みのクーポンはご利用になれません。また、お客さまの操作で誤って「使用済み」にしてしまった場合も利用できなくなります。\n- 本クーポンは利用期間に関わらず、予告なく変更されたり、終了したりする場合があります。",
   "acquisitionCondition": {
     "type": "lottery",
     "lotteryProbability": 50,
     "maxAcquireCount": -1
   },
-  "startTimestamp": 1752678000,
-  "endTimestamp": 1924959540,
+  "startTimestamp": 1796223600,
+  "endTimestamp": 1925564399,
+  "acquireEndTimestamp": 1924959599,
+  "expirationDay": 7,
   "timezone": "ASIA_TOKYO",
   "couponCode": "COUPONCODE123456",
   "maxUseCountPerTicket": 1,
@@ -15688,7 +15735,7 @@ _レスポンスの例_
   "imageUrl": "https://oa-coupon.line-scdn-dev.net/0h9gbUqRVkZkhfLHhXMLYZHwdyaCosWGBAPFR7cD5tZidsTnofYDVfezt-ZAR3YER9OzRfK35XZwR6TH5uYDF2TnJ-cBNyfURpPRl2RSFSXQc0TiJhYCFiXiZ8XXk0",
   "usageCondition": "1,000円以上のお支払いで利用可能",
   "status": "RUNNING",
-  "createdTimestamp": 1752720120
+  "createdTimestamp": 1796185800
 }
 ```
 
