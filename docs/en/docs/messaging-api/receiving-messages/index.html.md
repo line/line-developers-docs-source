@@ -130,6 +130,15 @@ For example, a webhook event object containing the following message event will 
 
 You can check the user ID of the bot in the `destination` property in the [request body of the webhook](https://developers.line.biz/en/reference/messaging-api/#request-body) and in the `userId` property which can be obtained using the [Get LINE Official Account (bot) info](https://developers.line.biz/en/reference/messaging-api/#get-bot-info) endpoint.
 
+#### Webhook for a message that mentions Agent i 
+
+When a user sends a message that mentions Agent i in a group chat or multi-person chat that your LINE Official Account has joined, your bot server receives a webhook event with a [text message object](https://developers.line.biz/en/reference/messaging-api/#wh-text) whose properties are set as follows:
+
+- The `text` property contains `@Agent i` as plain text.
+- The `mention.mentionees` property excludes mentions of Agent i.
+
+The bot server doesn't receive a webhook event for Agent i's reply to the user.
+
 ### Other webhook events 
 
 Webhook events are also available for beacon and account linking as follows:

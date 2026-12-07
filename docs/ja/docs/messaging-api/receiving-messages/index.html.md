@@ -130,6 +130,15 @@ Webhookイベントオブジェクトに含まれるデータに基づいて、�
 
 なお、ボットのユーザーIDは、[Webhookのリクエストボディ](https://developers.line.biz/ja/reference/messaging-api/#request-body)にある`destination`プロパティや、「[LINE公式アカウント（ボット）の情報を取得する](https://developers.line.biz/ja/reference/messaging-api/#get-bot-info)」エンドポイントで取得できる`userId`プロパティで確認できます。
 
+#### Agent iへのメンションを含むメッセージが送信されたときのWebhook 
+
+LINE公式アカウントが参加しているグループトークや複数人トークにおいて、ユーザーが送信したメッセージにAgent iへのメンションがあった場合、ボットサーバーに送信されるWebhookイベント内の[テキストメッセージオブジェクト](https://developers.line.biz/ja/reference/messaging-api/#wh-text)は、次のように設定されます。
+
+- `text`に`@Agent i`が文字列として含まれる。
+- `mention.mentionees`にはAgent iへのメンションは含まれない。
+
+また、ユーザーに対するAgent iからの返信は、Webhookイベントとしてボットサーバーに送信されません。
+
 ### その他のWebhookイベント 
 
 Webhookイベントは、以下のようにビーコンやアカウント連携にも利用できます。
