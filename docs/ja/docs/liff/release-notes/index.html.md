@@ -18,13 +18,59 @@ LIFFでは、CDN固定パスとCDNエッジパスの2種類のCDNパスを用意
 
 CDNエッジパス（`https://static.line-scdn.net/liff/edge/2/sdk.js`）を使用する場合は、常にLIFF v2の最新機能を利用できます。
 
-[LIFF v2.32.0：2026年11月9日](https://developers.line.biz/ja/docs/liff/release-notes/#liff-v2-32-0)
+[LIFF v2.32.1：2026年12月8日](https://developers.line.biz/ja/docs/liff/release-notes/#liff-v2-32-1)
 
 ### バージョンリスト 
 
-CDN固定パス（例：`https://static.line-scdn.net/liff/edge/versions/2.32.0/sdk.js`）を使用する場合は、LIFFの特定のバージョンの機能を利用できます。
+CDN固定パス（例：`https://static.line-scdn.net/liff/edge/versions/2.32.1/sdk.js`）を使用する場合は、LIFFの特定のバージョンの機能を利用できます。
 
 <!-- table of contents -->
+
+2026/12/08
+
+## LIFF v2.32.1をリリースしました 
+
+LIFF v2.32.1をリリースしました。
+
+LIFF v2.32.1では、LIFF SDK内部の挙動を変更しました。機能の変更はありません。
+
+### LIFF v2.32.1へのアップデート方法 
+
+LIFF SDKの組み込み方法によって、必要な対応が異なります。
+
+- [CDNエッジパスを利用している場合](https://developers.line.biz/ja/docs/liff/release-notes/#cdn-edge-path-20261208)
+- [CDN固定パスを利用している場合](https://developers.line.biz/ja/docs/liff/release-notes/#cdn-fixed-path-20261208)
+- [npmパッケージを利用している場合](https://developers.line.biz/ja/docs/liff/release-notes/#npm-package-20261208)
+
+#### CDNエッジパスを利用している場合 
+
+CDNエッジパスを利用している場合は、自動でv2.32.1にアップデートされています。追加の対応は不要です。
+
+```html
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+```
+
+#### CDN固定パスを利用している場合 
+
+CDN固定パスを利用している場合は、読み込むバージョンをv2.32.1に変更してください。
+
+```html
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/versions/2.32.1/sdk.js"></script>
+```
+
+#### npmパッケージを利用している場合 
+
+npmパッケージを利用している場合は、`@line/liff`をv2.32.1にアップデートしてください。
+
+```sh
+# npmの場合
+npm install @line/liff@2.32.1
+
+# yarnの場合
+yarn add @line/liff@2.32.1
+```
+
+LIFF SDKの組み込み方法について詳しくは、『LIFFドキュメント』の「[LIFFアプリにLIFF SDKを組み込む](https://developers.line.biz/ja/docs/liff/developing-liff-apps/#integrating-sdk)」を参照してください。
 
 2026/11/09
 
