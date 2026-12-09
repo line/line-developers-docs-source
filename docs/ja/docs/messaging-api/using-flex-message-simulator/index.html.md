@@ -8,7 +8,7 @@ Flex Messageは、[CSS Flexible box (CSS Flexbox)](https://www.w3.org/TR/css-fle
 
 このチュートリアルを最後まで進めると、次の画像のようなデジタル名刺が完成します。また、この[ダウンロードリンク](https://developers.line.biz/media/code-samples/flex-message-simulator-example-ja.json)から、JSONで定義された結果を取得できます。しかし、このチュートリアルを通してFlex Message Simulatorに慣れることをお勧めします。このツールは、Flex Messageのさまざまなユースケースに対処するのにとても便利だからです。
 
-![完成したデジタル名刺](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-final-output.webp)
+![完成したデジタル名刺](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/final-output-ja.webp)
 
 ## はじめる前に 
 
@@ -63,7 +63,7 @@ Flex MessageをJSON形式でコピーするには、ページの右上にある�
 1. ダウンロードしたJSONファイルの中身をコピーし、モーダルにペーストします。
 1. ［**Apply**］をクリックします。ペーストしたFlex Messageがプレビューエリアに表示されます。
 
-![サンプルのJSONデータを貼り付けたモーダル](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-confirm-example-code-output.webp)
+![サンプルのJSONデータを貼り付けたモーダル](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/confirm-example-code-output-ja.webp)
 
 ## 1. コンテナタイプを選ぶ 
 
@@ -175,7 +175,7 @@ Flex MessageをJSON形式でコピーするには、ページの右上にある�
 
 次のように、名刺に名前が入りました。
 
-![名前が追加されたメッセージ](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-name-final.webp)
+![名前が追加されたメッセージ](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-name-final-ja.webp)
 
 ## 5. 役職を追加する 
 
@@ -190,7 +190,7 @@ Flex MessageをJSON形式でコピーするには、ページの右上にある�
 
 これで、名刺に役職が追加されました。
 
-![役職が追加されたメッセージ](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-job-title-final.webp)
+![役職が追加されたメッセージ](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-job-title-final-ja.webp)
 
 ## 6. セパレータを追加する 
 
@@ -199,16 +199,16 @@ Flex MessageをJSON形式でコピーするには、ページの右上にある�
 1. ツリービューエリアで、［**body**］の下にある1つ目の［**box [vertical]**］をクリックします。
 1. ［**+**］をクリックし、ドロップダウンメニューから［**Separator**］を選択します。役職のすぐ下にセパレータが追加されます。
 
-![セパレータを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-separator.webp)
+![セパレータを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-separator-ja.webp)
 
-セパレータとその上の役職の間隔が狭く見えます。セパレータにマージンを設定して、両者の間に空間を作りましょう。マージンついて詳しくは、『Messaging APIリファレンス』の「[セパレータ](https://developers.line.biz/ja/reference/messaging-api/#separator)」を参照してください。
+セパレータとその上の役職の間隔が狭く見えます。セパレータにマージンを設定して、両者の間に空間を作りましょう。マージンについて詳しくは、『Messaging APIリファレンス』の「[セパレータ](https://developers.line.biz/ja/reference/messaging-api/#separator)」を参照してください。
 
 1. ツリービューエリアで、［**separator**］をクリックします。
 1. プロパティエリアで、［**margin**］フィールドを`md`に設定します。
 
 これで、余裕を持ったセパレータが追加されました。
 
-![セパレータのマージンを設定した名刺](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-separator-final.webp)
+![セパレータのマージンを設定した名刺](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-separator-final-ja.webp)
 
 ## 7. ボタンを追加する 
 
@@ -247,7 +247,7 @@ Flex MessageをJSON形式でコピーするには、ページの右上にある�
 
 これで、タップすると会社のウェブサイトに移動するボタンが名刺に追加されました。
 
-![URIアクションボタンを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-uri-button.webp)
+![URIアクションボタンを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-uri-button-ja.webp)
 
 ヘッダーテキストや名前、役職で実施したように、ボタンにもスタイルを追加しましょう。ボタンに色を追加することで、タップ可能な領域がわかりやすくなります。次の3種類の定義済みのボタンスタイルから選んで色をつけることができます。
 
@@ -262,7 +262,7 @@ Flex MessageをJSON形式でコピーするには、ページの右上にある�
 
 ボタンが次のように表示されます。
 
-![ボタンにlinkスタイルを設定する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-change-button-color.webp)
+![ボタンにlinkスタイルを設定する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/change-button-color-ja.webp)
 
 ### 7-2. LINE Front-end Framework（LIFF）で作成された登録フォームを開く 
 
@@ -280,7 +280,7 @@ Flex MessageをJSON形式でコピーするには、ページの右上にある�
 
 これで、LIFFアプリを設定した2つ目のボタンができました。
 
-![LIFFボタンを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-liff-button.webp)
+![LIFFボタンを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-liff-button-ja.webp)
 
 ### 7-3. ボタンの上に余白を追加する 
 
@@ -291,7 +291,7 @@ Flex MessageをJSON形式でコピーするには、ページの右上にある�
 
 セパレータと最初のボタンの間に余白が追加されました。
 
-![ボタンをまとめたボックスに上部のパディングを設定する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-style-buttons.webp)
+![ボタンをまとめたボックスに上部のパディングを設定する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/style-buttons-ja.webp)
 
 以上で、デジタル名刺を作成するチュートリアルは完了です！
 
