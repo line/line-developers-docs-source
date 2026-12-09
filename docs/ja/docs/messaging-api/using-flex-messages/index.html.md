@@ -39,7 +39,7 @@ Flex Messageは、すべてのバージョンのLINEでサポートされます�
 
 [Flex Message Simulator](https://developers.line.biz/flex-simulator/)を使うと、メッセージを実際に送信しなくても、描画された状態を確認できます。
 
-![Flex Message Simulator](https://developers.line.biz/media/messaging-api/using-flex-messages/flex-message-simulator-ja.webp)
+![Flex Message Simulatorの画面。左にツリービューエリア、中央にプレビューエリア、右にプロパティエリアが表示される](https://developers.line.biz/media/messaging-api/using-flex-messages/flex-message-simulator-preview.webp)
 
 Flex Message Simulatorについて詳しくは、「[チュートリアル - Flex Message Simulatorでデジタル名刺を作成する](https://developers.line.biz/ja/docs/messaging-api/using-flex-message-simulator/)」を参照してください。
 

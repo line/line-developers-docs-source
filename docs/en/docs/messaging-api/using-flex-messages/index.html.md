@@ -39,7 +39,7 @@ Flex Messages are supported in all LINE versions. The features listed below aren
 
 With the [Flex Message Simulator](https://developers.line.biz/flex-simulator/), you can check the layout of Flex Messages without sending messages to see the rendered version.
 
-![Flex Message Simulator](https://developers.line.biz/media/messaging-api/using-flex-messages/flex-message-simulator-en.webp)
+![Flex Message Simulator with the tree view area on the left, the preview area in the center, and the property area on the right](https://developers.line.biz/media/messaging-api/using-flex-messages/flex-message-simulator-preview.webp)
 
 For more information on Flex Message Simulator, see [Tutorial - Create a digital business card with Flex Message Simulator](https://developers.line.biz/en/docs/messaging-api/using-flex-message-simulator/).
 

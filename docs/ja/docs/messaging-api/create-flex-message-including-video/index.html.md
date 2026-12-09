@@ -285,13 +285,13 @@ Flex Messageで送信された動画は、[トークルーム](https://developer
 
 LINEのバージョンが動画コンポーネントをサポートするバージョンに満たない場合、動画コンポーネントの`altContent`プロパティに指定したコンポーネントが代替コンテンツとして表示されます。`altContent`プロパティには[ボックス](https://developers.line.biz/ja/reference/messaging-api/#box)か[画像](https://developers.line.biz/ja/reference/messaging-api/#f-image)を指定します。
 
-## Flex Message Simulatorでの表示 
+## Flex Message Simulatorでの動画再生 
 
-[Flex Message Simulator](https://developers.line.biz/flex-simulator/)では動画のプレビューはできません。Flex Message Simulatorのプレビューエリアでは、「[動画コンポーネントをサポートするバージョン未満のLINEでの表示](https://developers.line.biz/ja/docs/messaging-api/create-flex-message-including-video/#alt-content)」と同様に、代替コンテンツが表示されます。
+[Flex Message Simulator](https://developers.line.biz/flex-simulator/)のプレビューエリアでは、Flex Messageに含まれる動画を再生できます。プレビューエリア上部の［**Show hero video's alt content**］をオンにすると、[代替コンテンツ](https://developers.line.biz/ja/docs/messaging-api/create-flex-message-including-video/#alt-content)の表示に切り替えられます。
 
-Flex Message Simulatorで作成したメッセージに含まれる動画を確認するには、テストメッセージを送信し、LINE上で確認してください。テストメッセージは、Flex Message Simulatorの右上の［**Send...**］から送信できます。
+LINEアプリでの表示を確認するには、画面右上の［**Send**］からテストメッセージを送信します。送信先の登録方法は、「[送信先の設定画面を改善](https://developers.line.biz/ja/news/2026/11/25/flex-message-simulator-redesign/#easy-to-select-the-recipient-20261125)」を参照してください。
 
-![Flex Message SimulatorのSend...ボタン](https://developers.line.biz/media/messaging-api/create-flex-message-including-video/send.png)
+![](https://developers.line.biz/media/messaging-api/create-flex-message-including-video/send.webp)
 
 ## 関連ページ 
 

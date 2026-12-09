@@ -8,7 +8,7 @@ Flex Messageは、[CSS Flexible box (CSS Flexbox)](https://www.w3.org/TR/css-fle
 
 このチュートリアルを最後まで進めると、次の画像のようなデジタル名刺が完成します。また、この[ダウンロードリンク](https://developers.line.biz/media/code-samples/flex-message-simulator-example-ja.json)から、JSONで定義された結果を取得できます。しかし、このチュートリアルを通してFlex Message Simulatorに慣れることをお勧めします。このツールは、Flex Messageのさまざまなユースケースに対処するのにとても便利だからです。
 
-![アウトプット](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-final-output.png)
+![完成したデジタル名刺](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-final-output.webp)
 
 ## はじめる前に 
 
@@ -22,24 +22,23 @@ Flex Message Simulatorは、Flex Messageを作成し、プレビューできる�
 
 Flex Message Simulatorの画面は3つの部分で構成されています。
 
-- **プレビューエリア**：ツリービューエリアとプロパティエリアで入力したデータを元にしたFlex Messageが表示される部分。
-- **ツリービューエリア**：Flex Messageのデータ構造を編集したり表示したりする部分。
-- **プロパティエリア**：ツリービューエリアで選択した項目のプロパティを設定する部分。この領域で入力したデータを基に、Flex Message SimulatorはFlex Messageを生成します。
+- **ツリービューエリア（左）**：Flex Messageのデータ構造を編集したり表示したりする部分。
+- **プレビューエリア（中央）**：ツリービューエリアとプロパティエリアで入力したデータを元にしたFlex Messageが表示される部分。
+- **プロパティエリア（右）**：ツリービューエリアで選択した項目のプロパティを設定する部分。この領域で入力したデータを基に、Flex Message SimulatorはFlex Messageを生成します。
 
-![Flex Message エリア](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-areas.webp)
+![Flex Message Simulatorの画面構成](https://developers.line.biz/media/messaging-api/using-flex-messages/flex-message-simulator-ja.webp)
 
-ツリービューエリアの項目の上にマウスを置くと、該当する部分がプレビューエリアでハイライトされます。この動作は次の動画で確認できます。
+ツリービューエリアの項目の上にマウスを置くと、該当する部分がプレビューエリアでハイライトされます。
 
-<video width="883" height="381" controls>
-  <source src="https://vos.line-scdn.net/line-developers/docs/media/video/flex-message-simulator.mp4" type="video/mp4">
-  お使いのブラウザはビデオタグに対応していません。
-</video>
+![ツリービューでマウスを置いた項目がプレビューでハイライトされた例](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/highlight-preview.webp)
 
 #### 定義済みのFlex Messageレイアウトを使用できます 
 
 Flex Message Simulatorでは、定義済みのFlex Messageレイアウトが提供されています。
 
-定義済みのレイアウトを使用するには、ページの右上にある［**Showcase**］をクリックします。使いたいレイアウトをクリックし、画面右下の［**作成**］をクリックします。
+定義済みのレイアウトを使用するには、ページの右上にある［**Showcase**］をクリックします。使いたいレイアウトを選び、［**Select**］をクリックします。
+
+![Flex Message Simulator Showcase](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/showcase.webp)
 
 <!-- note start -->
 
@@ -49,24 +48,22 @@ Flex Message Simulatorでは、定義済みのFlex Messageレイアウトが提�
 
 <!-- note end -->
 
-![Flex Message Simulator Showcase](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/showcase.webp)
-
 #### 作成したFlex MessageのJSONをコピーできます 
 
-生成されたJSONデータをコピーするには、ページの右上にある［**</>View as JSON**］をクリックし、［**コピー**］をクリックします。
+Flex MessageをJSON形式でコピーするには、ページの右上にある［**View as JSON**］をクリックし、表示されたJSONをすべて選択してコピーします。
 
-![View as JSON](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/view-as-json.png)
+![メニューバーのView as JSONボタン](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/view-as-json.webp)
 
-## チュートリアルをショートカットする 
+### チュートリアルを飛ばして結果だけ見る 
 
-手順を読まずに飛ばして結果だけを見たい場合は、Flex MessageオブジェクトのJSONデータを[ダウンロード](https://developers.line.biz/media/code-samples/flex-message-simulator-example-ja.json)できます。Flex Message Simulatorでは、次の手順で結果をプレビューできます。
+手順を飛ばして結果だけを確認したい場合は、Flex MessageオブジェクトのJSONデータを[ダウンロード](https://developers.line.biz/media/code-samples/flex-message-simulator-example-ja.json)できます。Flex Message Simulatorでは、次の手順で結果をプレビューできます。
 
-1. ［ **</>View as JSON**］をクリックします。JSONデータのモーダルが表示されます。
+1. ［**View as JSON**］をクリックします。JSONデータのモーダルが表示されます。
 1. モーダル内のコードを削除します。
 1. ダウンロードしたJSONファイルの中身をコピーし、モーダルにペーストします。
-1. ［**適用**］をクリックして変更を保存します。ペーストしたFlex Messageがプレビューエリアに表示されます。
+1. ［**Apply**］をクリックします。ペーストしたFlex Messageがプレビューエリアに表示されます。
 
-![サンプルのJSONデータから作成したFlex Messageをプレビューする](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-confirm-example-code-output.webp)
+![サンプルのJSONデータを貼り付けたモーダル](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-confirm-example-code-output.webp)
 
 ## 1. コンテナタイプを選ぶ 
 
@@ -76,36 +73,29 @@ Flex Message Simulatorでは、定義済みのFlex Messageレイアウトが提�
 
 ![Bubbleタイプのコンテナを選択する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/select-bubble-type.webp)
 
-<!-- tip start -->
-
-**ヒント**
-
-ドロップダウンメニューから［**bubble**］を選択すると、プレビューエリアの下に「OK」メッセージがポップアップ表示されます。これは、編集内容がプレビューエリアに正常に反映されたことを意味します。
-
-![Messageタイプを選択する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/type.png)
-
-<!-- tip end -->
-
 コンテナのタイプの詳細については、「[コンテナ](https://developers.line.biz/ja/docs/messaging-api/flex-message-elements/#container)」を参照してください。
 
 ## 2. ヘッダーを追加する 
 
 作成したコンテナに、会社名を表示するヘッダーを追加しましょう。ヘッダーは「[ブロック](https://developers.line.biz/ja/docs/messaging-api/flex-message-elements/#block)」のタイプの一つで、ほかにヒーロー、ボディおよびフッターがあります。ヘッダーは主にメッセージの件名やコンテンツの見出しの表示に使用されます。
 
-![Blockスタイル例](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/elements.png)
+![ツリービューのheader、hero、body、footerと、対応するプレビュー上のブロック](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/elements.webp)
 
-1. ヘッダーを追加するために、ツリービューエリアで［**header**］を選択します。上部の［**+**］をクリックし、［**box**］を選択します。
-1. ヘッダーの背景色を設定します。プロパティエリアの［**backgroundColor**］フィールドに、16進数カラーコードの背景色（このチュートリアルでは`#00B900`）を入力し、Enterキーを押します。これで、ヘッダーがボディブロックと視覚的に区別できるようになりました。
+1. ヘッダーを追加するために、ツリービューエリアで［**bubble**］を選択し、左上の［**+**］から［**Header**］を選択します。
+
+   ![ヘッダーを追加するメニュー](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-header.webp)
+
+1. ツリービューエリアで追加した［**header**］を選択します。プロパティエリアの［**backgroundColor**］フィールドに`#00B900`を入力し、フィールドの外をクリックします。
 
    <!-- tip start -->
 
-   **入力内容を反映するにはEnterキーを押します**
+   **入力内容を反映するにはフォーカスを外します**
 
-   プロパティエリアで項目を編集または選択し、キーボードのEnterキーを押すと、プレビューエリアに反映されます。これ以降の説明では、Enterキーの操作は省略します。
+   フィールドの外をクリックするなどしてフォーカスを外すと、入力内容がプレビューエリアに反映されます。以降の手順では、フォーカスを外す操作は省略します。
 
    <!-- tip end -->
 
-   ![ヘッダーの背景色を設定する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/set-header-color.png)
+   ![ヘッダーの背景色を設定する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/set-header-color.webp)
 
 1. ヘッダーにテキストを追加します。
    1. ツリービューで、［**header**］の下の［**box [vertical]**］をクリックします。
@@ -118,23 +108,23 @@ Flex Message Simulatorでは、定義済みのFlex Messageレイアウトが提�
 
       <!-- tip end -->
 
-   1. ツリービューの［**+**］をクリックし、ドロップダウンメニューから［**text**］を選択します。［**text**］が［**box [vertical]**］の下に作成されます。
-   1. ツリービューで、作成したtext要素をクリックします。
+   1. ツリービューの［**+**］をクリックし、ドロップダウンメニューから［**Text**］を選択します。［**text**］が［**box [vertical]**］の下に作成されます。
+   1. ツリービューで、追加した［**text**］をクリックします。
    1. プロパティエリアの［**text**］フィールドで、値を「hello, world」から「Flex Message Corp」に書き換えます。
 
 背景色を変更したのでヘッダーが目立つようになりましたが、テキストが少し読みづらくなりました。それでは、テキストの色とフォントの太さを変更して見やすくしましょう。ツリービューエリアで［**text**］をクリックし、プロパティエリアの［**color**］フィールドを`#FFFFFF`に、［**weight**］フィールドの値を`bold`に設定します。
 
 これで、次のような表示になったか確認しましょう。テキストがはっきり見える、目立つヘッダーになりました。
 
-![ヘッダーアウトプット](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-header-final.png)
+![ヘッダーを追加した名刺](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-header-final.webp)
 
 ## 3. 画像を追加する 
 
 デジタル名刺の見栄えをよくする方法の一つに、画像の追加があります。Flex Message Simulatorを使うと、画像の追加やスタイル設定が簡単にできます。画像を追加するには、主に画像コンテンツの表示に使用する[ヒーローブロック](https://developers.line.biz/ja/docs/messaging-api/flex-message-elements/#block)を使います。
 
-1. ツリービューエリアの［**hero**］をクリックします。
-1. 左上の［**+**］をクリックし、ドロップダウンメニューから［**image**］を選択します。デフォルト画像がプレビューエリアに表示されます。
-1. 画像を変更するために、ツリービューエリアで［**image**］をクリックします。プロパティエリアの［**url**］フィールドに、名刺のポートレート画像のURLを入力します。このチュートリアルでは、[こちら](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/mary.png)の画像を使用します。
+1. ツリービューエリアで［**bubble**］を選択し、左上の［**+**］から［**Hero: image**］を選択します。デフォルト画像がプレビューエリアに表示されます。
+
+1. 画像を変更するには、ツリービューエリアで［**image**］をクリックします。プロパティエリアの［**url**］フィールドに、名刺画像のURLを入力します。チュートリアルでは、[このサンプル画像](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/mary.png)のURLを使います。
 
    <!-- note start -->
 
@@ -156,58 +146,60 @@ Flex Message Simulatorでは、定義済みのFlex Messageレイアウトが提�
 
    <!-- tip end -->
 
-画像はうまく反映されましたが、背景と比較すると少し小さいようです。サイズを調整しましょう。
+画像はうまく反映されましたが、少し大きすぎるようです。サイズを調整しましょう。
 
-![画像を追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-image.png)
+![画像を追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-image.webp)
 
 画像サイズを変更するには、ツリービューで［**image**］をクリックし、［**size**］プロパティで画像の幅を指定します。このチュートリアルではフィールドの右隣のボタンをクリックして、ドロップダウンメニューから`xl`を選択します。あるいは、値を入力してピクセルまたは`%`で指定することも可能です。詳しくは、Messaging API リファレンスの『[画像](https://developers.line.biz/ja/reference/messaging-api/#f-image)』の「size」欄を参照してください。
 
-これで名刺の画像が大きくなりました。
+次に、プロパティエリアの［**aspectRatio**］と［**aspectMode**］の値を削除します。
 
-![画像が追加されたメッセージ](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-image-final.png)
+これで、名刺の画像が一回り小さくなりました。
+
+![画像のサイズを設定した名刺](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/add-image-final.webp)
 
 ## 4. 名前を追加する 
 
 名刺に名前は必須です。名前などの重要な情報は、目立ちやすいスタイルで提示するのが効果的です。画像の下に名前を入れる手順は次のとおりです。
 
 1. ツリービューエリアで、［**body**］の下の［**box [vertical]**］をクリックします。
-1. ［**+**］をクリックし、ドロップダウンメニューから［**text**］を選択します。テキストの要素がボックスの下に作成されます。
+1. ［**+**］をクリックし、ドロップダウンメニューから［**Text**］を選択します。テキストの要素がボックスの下に作成されます。
 1. ツリービューエリアで、［**text**］をクリックします。
-1. プロパティエリアで、［**text**］フィールドのテキストの内容を「hello, world」から名前に変更します。
+1. プロパティエリアの［**text**］フィールドに名前を入力します。このチュートリアルでは「田中花子」と入力します。
 
 [ヘッダーテキスト](https://developers.line.biz/ja/docs/messaging-api/using-flex-message-simulator/#add-header)と同じように、名前にもスタイルを追加しましょう。フォントサイズを大きくして太字にし、テキストを中央揃えにします。
 
-- **サイズ**：［**size**］フィールドで`xl`を選択（デフォルトのサイズは`md`です）
+- **サイズ**：［**size**］フィールドに`xl`を指定
 - **太字**：［**weight**］フィールドで`bold`を選択
 - **中央揃え**：［**align**］フィールドで`center`を選択
 
 次のように、名刺に名前が入りました。
 
-![名前が追加されたメッセージ](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-name-final.png)
+![名前が追加されたメッセージ](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-name-final.webp)
 
 ## 5. 役職を追加する 
 
 名刺に記載される内容で名前と同じくらい重要な情報は、役職です。名前の下に役職を追加しましょう。
 
 1. ツリービューエリアで、［**body**］の下にある1つ目の［**box [vertical]**］をクリックします。
-1. ［**+**］をクリックし、ドロップダウンメニューから［**text**］を選択します。これで新しいテキスト欄ができました。
+1. ［**+**］をクリックし、ドロップダウンメニューから［**Text**］を選択します。これで新しいテキスト欄ができました。
 1. ツリービューエリアで、作成した［**text**］要素をクリックします。
-1. プロパティエリアに、textフィールドが表示されます。テキストの内容を「hello, world」から役職に変更します。
+1. プロパティエリアの［**text**］フィールドに役職を入力します。このチュートリアルでは「Flex Message Corp CEO」と入力します。
 
 先ほど名前を中央揃えにしたので、役職も同様に中央揃えにしましょう。プロパティエリアで、［**align**］フィールドを`center`に設定します。
 
 これで、名刺に役職が追加されました。
 
-![役職が追加されたメッセージ](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-job-title-final.png)
+![役職が追加されたメッセージ](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-job-title-final.webp)
 
 ## 6. セパレータを追加する 
 
 この後、名刺をインタラクティブにするためのボタンを追加する予定です。その前に、[セパレータ](https://developers.line.biz/ja/reference/messaging-api/#separator)を追加して、情報セクションとインタラクティブセクションを視覚的に分離しましょう。
 
 1. ツリービューエリアで、［**body**］の下にある1つ目の［**box [vertical]**］をクリックします。
-1. ［**+**］をクリックし、ドロップダウンメニューから［**separator**］を選択します。役職のすぐ下にセパレータが追加されます。
+1. ［**+**］をクリックし、ドロップダウンメニューから［**Separator**］を選択します。役職のすぐ下にセパレータが追加されます。
 
-![セパレータを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-separator.png)
+![セパレータを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-separator.webp)
 
 セパレータとその上の役職の間隔が狭く見えます。セパレータにマージンを設定して、両者の間に空間を作りましょう。マージンついて詳しくは、『Messaging APIリファレンス』の「[セパレータ](https://developers.line.biz/ja/reference/messaging-api/#separator)」を参照してください。
 
@@ -216,14 +208,14 @@ Flex Message Simulatorでは、定義済みのFlex Messageレイアウトが提�
 
 これで、余裕を持ったセパレータが追加されました。
 
-![セパレータが追加されたメッセージ](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-separator-final.png)
+![セパレータのマージンを設定した名刺](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-separator-final.webp)
 
 ## 7. ボタンを追加する 
 
 手順6で述べたように、名刺をインタラクティブにするために、ボタンを追加しましょう。セパレータの下に2つのボタンを追加したいと思います。まず、ボタンをグループ化するためのコンポーネントが必要です。
 
 1. ［**body**］の下の最初の［**box [vertical]**］をクリックします。
-1. ［**+**］をクリックし、ドロップダウンメニューから［**box**］を選択します。これにより、ボタンを追加できる新しい垂直ボックスが作成できました。
+1. ［**+**］をクリックし、ドロップダウンメニューから［**Box**］を選択します。これにより、ボタンを追加できる新しい垂直ボックスが作成できました。
 
 それでは、押すとアクションが実行されるボタンを作っていきます。ボタンに使用できるアクションのタイプは、[URIアクション](https://developers.line.biz/ja/reference/messaging-api/#uri-action)や[ポストバックアクション](https://developers.line.biz/ja/reference/messaging-api/#postback-action)などです。このチュートリアルでは次の2つのボタンを追加します。
 
@@ -235,10 +227,10 @@ Flex Message Simulatorでは、定義済みのFlex Messageレイアウトが提�
 次の手順で、会社のウェブサイトに移動するようにボタンを設定します。
 
 1. ツリービューエリアで、先ほど作成したボタンを追加するための［**box [vertical]**］をクリックします。
-1. ［**+**］をクリックし、ドロップダウンメニューから［**button**］を選択します。
+1. ［**+**］をクリックし、ドロップダウンメニューから［**Button**］を選択します。
 1. ［**button [action]**］をクリックします。
 1. プロパティエリアを一番下までスクロールすると［**Action**］セクションがあります。［**type**］プロパティのデフォルトは`uri`です。今回設定するのはウェブサイトのURLなので、値はこのままにしておきます。
-1. 同じ［**Action**］セクションで、［**label**］プロパティに「Flex Message Corp 公式サイト」と入力します。これがボタンのラベルになります。
+1. 同じ［**Action**］セクションで、［**label**］プロパティに「公式サイト」と入力します。これがボタンのラベルになります。
 1. ウェブサイトを開くために、［**uri**］プロパティにウェブサイトのURIを入力します。
 
 <!-- note start -->
@@ -255,7 +247,7 @@ Flex Message Simulatorでは、定義済みのFlex Messageレイアウトが提�
 
 これで、タップすると会社のウェブサイトに移動するボタンが名刺に追加されました。
 
-![URIアクションボタンを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-uri-button.png)
+![URIアクションボタンを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-uri-button.webp)
 
 ヘッダーテキストや名前、役職で実施したように、ボタンにもスタイルを追加しましょう。ボタンに色を追加することで、タップ可能な領域がわかりやすくなります。次の3種類の定義済みのボタンスタイルから選んで色をつけることができます。
 
@@ -270,7 +262,7 @@ Flex Message Simulatorでは、定義済みのFlex Messageレイアウトが提�
 
 ボタンが次のように表示されます。
 
-![ボタンの色を変更する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-change-button-color.png)
+![ボタンにlinkスタイルを設定する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-change-button-color.webp)
 
 ### 7-2. LINE Front-end Framework（LIFF）で作成された登録フォームを開く 
 
@@ -279,8 +271,8 @@ Flex Message Simulatorでは、定義済みのFlex Messageレイアウトが提�
 次の手順で2つ目のボタンを追加します。
 
 1. ツリービューエリアで、1つ目のボタンを作成した［**box [vertical]**］をクリックします。
-1. ［**+**］をクリックし、ドロップダウンメニューから［**button**］を選択します。これでボタンが作成されます。
-1. プロパティエリアで以下を設定します。
+1. ［**+**］をクリックし、ドロップダウンメニューから［**Button**］を選択します。これでボタンが作成されます。
+1. ツリービューエリアで、追加した［**button [action]**］を選択し、プロパティエリアで以下を設定します。
    - **style**プロパティを`link`に設定
    - **label**プロパティを「利用者登録する」に変更
    - **type**プロパティを`uri`のままにする
@@ -288,18 +280,18 @@ Flex Message Simulatorでは、定義済みのFlex Messageレイアウトが提�
 
 これで、LIFFアプリを設定した2つ目のボタンができました。
 
-![LIFFボタンを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-liff-button.png)
+![LIFFボタンを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-add-liff-button.webp)
 
-### 7-3. ボタンの配置を調整する 
+### 7-3. ボタンの上に余白を追加する 
 
-2つのボタンは、距離が近過ぎます。見た目はそうでもないのですが、ボタンのスタイルを`primary`や`secondary`に変更すると、よく分かります。間に余裕を持たせてボタンを配置する場合は、親要素であるボックスコンポーネントに[マージン](https://developers.line.biz/ja/docs/messaging-api/flex-message-layout/#margin-property)または[パディング](https://developers.line.biz/ja/docs/messaging-api/flex-message-layout/#padding-property)が使えます。このチュートリアルではパディングを追加します。
+ボタンは追加できましたが、セパレータと最初のボタンの間隔が狭すぎます。要素の間に余裕を持たせて配置するには、2つのボタンをまとめたボックスコンポーネントに[マージン](https://developers.line.biz/ja/docs/messaging-api/flex-message-layout/#margin-property)または[パディング](https://developers.line.biz/ja/docs/messaging-api/flex-message-layout/#padding-property)を設定できます。このチュートリアルでは、ボックスの上部にパディングを追加します。
 
 1. ツリービューで、作成した2つのボタンが含まれる［**box [vertical]**］を選択します。
 1. プロパティエリアで、［**Padding**］の中の［**paddingTop**］を`10px`に設定します。
 
-これでボタンの間のスペースが広がりました。
+セパレータと最初のボタンの間に余白が追加されました。
 
-![ボタンにスタイルを追加する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-style-buttons.png)
+![ボタンをまとめたボックスに上部のパディングを設定する](https://developers.line.biz/media/messaging-api/using-flex-message-simulator/ja-style-buttons.webp)
 
 以上で、デジタル名刺を作成するチュートリアルは完了です！
 
