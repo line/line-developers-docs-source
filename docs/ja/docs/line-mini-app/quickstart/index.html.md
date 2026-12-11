@@ -69,6 +69,6 @@ LINEミニアプリで提供サービスを運営する際の注意点を覚え�
 - [**運営ガイドを確認する**](https://developers.line.biz/ja/docs/line-mini-app/service/service-operation/)：実際にサービスを運営、運用する際は、パーマネントリンクによるLINEミニアプリのシェアや、サービス通知メッセージの送信などについて、注意すべき点を確認しておきましょう。
   - [サービス事業主のためのノウハウ](https://developers.line.biz/ja/docs/line-mini-app/service/service-operation/)
   - [LINEミニアプリに広告を掲載する](https://developers.line.biz/ja/docs/line-mini-app/service/line-mini-app-ads/)
-  - [認証済ミニアプリ更新後の再審査](https://developers.line.biz/ja/docs/line-mini-app/service/update-service/)
+  - [認証済ミニアプリの更新時に再審査が必要な項目一覧](https://developers.line.biz/ja/docs/line-mini-app/service/update-service/)
   - [LINE公式アカウントを活用する](https://developers.line.biz/ja/docs/line-mini-app/service/line-mini-app-oa/)
   - [LINEミニアプリチャネルをビジネスマネージャーの組織と接続する](https://developers.line.biz/ja/docs/line-mini-app/service/business-manager-link/)

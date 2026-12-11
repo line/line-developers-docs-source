@@ -146,7 +146,7 @@ LINEミニアプリチャネルの事業情報とビジネスマネージャー�
 
 #### LINEミニアプリチャネルの事業情報に誤りがある場合 
 
-LINEミニアプリチャネルの事業情報を正しい情報に更新してください。事業情報の更新にはLINEミニアプリの再審査が必要です。詳しくは、「[認証済ミニアプリ更新後の再審査](https://developers.line.biz/ja/docs/line-mini-app/service/update-service/)」を参照してください。
+LINEミニアプリチャネルの事業情報を正しい情報に更新してください。事業情報の更新にはLINEミニアプリの再審査が必要です。詳しくは、「[認証済ミニアプリの更新時に再審査が必要な項目一覧](https://developers.line.biz/ja/docs/line-mini-app/service/update-service/)」を参照してください。
 
 LINEミニアプリの再審査後、更新内容を本番用のLINEミニアプリチャネルに反映したら、[接続審査の再審査](https://developers.line.biz/ja/docs/line-mini-app/service/business-manager-link/#account-linking-review-resubmission)をリクエストしてください。
 

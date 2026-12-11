@@ -146,7 +146,7 @@ Check the business information of the LINE MINI App channel and the business inf
 
 #### If the business information of the LINE MINI App channel is incorrect 
 
-Update the business information of the LINE MINI App channel with the correct information. Updating the business information requires a re-review of the LINE MINI App. For more information, see [Re-review after updating your verified MINI App](https://developers.line.biz/en/docs/line-mini-app/service/update-service/).
+Update the business information of the LINE MINI App channel with the correct information. Updating the business information requires a re-review of the LINE MINI App. For more information, see [List of items requiring re-review when updating your verified MINI App](https://developers.line.biz/en/docs/line-mini-app/service/update-service/).
 
 After the re-review of the LINE MINI App is completed and the updates have been applied to the LINE MINI App channel for Published, request an [account linking review resubmission](https://developers.line.biz/en/docs/line-mini-app/service/business-manager-link/#account-linking-review-resubmission).
 

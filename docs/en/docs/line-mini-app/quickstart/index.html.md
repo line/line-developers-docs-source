@@ -69,6 +69,6 @@ Here are the tasks you should be aware of if you are running and promoting the s
 - [**Check the Service Operation Guide**](https://developers.line.biz/en/docs/line-mini-app/service/service-operation/): For actual operational purposes, make sure you are aware of things like sharing your LINE MINI App via permanent links and sending service messages.
   - [Know-Hows for service providers](https://developers.line.biz/en/docs/line-mini-app/service/service-operation/)
   - [Place ads in LINE MINI Apps](https://developers.line.biz/en/docs/line-mini-app/service/line-mini-app-ads/)
-  - [Re-review after updating your verified MINI App](https://developers.line.biz/en/docs/line-mini-app/service/update-service/)
+  - [List of items requiring re-review when updating your verified MINI App](https://developers.line.biz/en/docs/line-mini-app/service/update-service/)
   - [Use LINE Official Account](https://developers.line.biz/en/docs/line-mini-app/service/line-mini-app-oa/)
   - [Link a LINE MINI App channel to a Business Manager organization](https://developers.line.biz/en/docs/line-mini-app/service/business-manager-link/)
