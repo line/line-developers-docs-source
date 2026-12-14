@@ -1,6 +1,6 @@
 # LINE Beacon端末の仕様
 
-このLINE Beaconの仕様は、LINE Beaconを利用するためにビーコン端末を導入したい法人ユーザー向けの仕様です。ビーコン端末は本仕様に準拠する必要があります。
+LINE Beaconで利用するビーコン端末は本ページの仕様に準拠する必要があります。
 
 [LINE Simple Beacon](https://github.com/line/line-simple-beacon)と異なり、LINE Beaconのパケットには、セキュリティを保護する仕組みとして[Secure message](https://developers.line.biz/ja/docs/messaging-api/beacon-device-spec/#generating-secure-message)が含まれます。
 
@@ -63,7 +63,6 @@ Secure messageは、以下の手順に従って生成します。
 ### 1. Message authentication codeを生成する 
 
 1. 以下の項目を順に連結し、SHA-256を使って32バイトのハッシュ値を生成します。
-
    - [Timestamp](https://developers.line.biz/ja/docs/messaging-api/beacon-device-spec/#timestamp)
    - [HWID](https://developers.line.biz/ja/docs/messaging-api/beacon-device-spec/#hwid)
    - [Vendor key](https://developers.line.biz/ja/docs/messaging-api/beacon-device-spec/#vendor-key)
@@ -100,7 +99,7 @@ Secure messageを生成するには、以下のパラメータが必要です。
 - [Timestamp](https://developers.line.biz/ja/docs/messaging-api/beacon-device-spec/#timestamp)
 - [Vendor key](https://developers.line.biz/ja/docs/messaging-api/beacon-device-spec/#vendor-key)
 
-HWID、Lot key、およびVendor keyは、LINEヤフー株式会社が生成し管理するデータです。これらのパラメータを取得するには、LINEヤフー株式会社の貴社担当者までお問い合わせください。申請フォームを提出し、承認されると、パラメータが発行されます。
+HWID、Lot key、およびVendor keyは、LINEヤフー株式会社が生成し管理するデータです。
 
 #### Battery level 
 

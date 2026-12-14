@@ -2,9 +2,9 @@
 
 <!-- note start -->
 
-**An application is required to use optional features**
+**We are not accepting new applications**
 
-The features in this document are only available to corporate users who have submitted the required application. To use this service for your company's LINE Official Account, contact your sales representative or [our Sales partners](https://www.lycbiz.com/jp/partner/sales/).
+Currently, we are not accepting new applications for LINE Beacon.
 
 <!-- note end -->
 
