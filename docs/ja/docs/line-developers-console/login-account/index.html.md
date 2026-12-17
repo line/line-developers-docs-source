@@ -8,9 +8,9 @@
 
 LINE Developersコンソールにログインするには、[LINE Developersサイト](https://developers.line.biz/)の右上にある［**[コンソールにログイン](https://developers.line.biz/console/)**］をクリックします。
 
-![コンソールにログインをクリック](https://developers.line.biz/media/line-developers-console/login-account-02-ja.png)
+![](https://developers.line.biz/media/line-developers-console/login-account-02-ja.webp)
 
-ビジネスIDのログイン画面が表示されるので、ログイン方法を選んでログインしてください。ビジネスIDには、以下のいずれかのアカウントでログインします。
+ビジネスIDのログイン画面が表示されたら、ログイン方法を選んでください。ここでは、以下のアカウントを使ったログイン方法を説明します。
 
 - [LINEアカウント](https://developers.line.biz/ja/docs/line-developers-console/login-account/#line-account)
 - [ビジネスアカウント](https://developers.line.biz/ja/docs/line-developers-console/login-account/#business-account)
@@ -43,7 +43,7 @@ LINEアカウントでのログインは、二要素認証が有効になって�
 
 ### ビジネスアカウントでログインする 
 
-ビジネスアカウントでビジネスIDにログインする場合、ビジネスIDに登録しているメールアドレスとパスワードを入力することでログインできます。
+ビジネスアカウントでビジネスIDにログインするには、ログイン画面で［**メールアドレス**］をクリックし、ビジネスIDに登録したメールアドレスとパスワードを入力します。
 
 ### Yahoo! JAPAN IDでログインする 
 
@@ -55,13 +55,13 @@ Yahoo! JAPAN IDのログイン方法について詳しくは、『Yahoo! JAPAN I
 
 ## 開発者アカウントを作成する（初回ログイン時のみ） 
 
-LINEアカウントまたはビジネスアカウントで[LINE Developersコンソール](https://developers.line.biz/console/)に初めてログインしたら、開発者アカウントを作成します。［**開発者名**］と［**メールアドレス**］を入力します。[LINE開発者契約](https://terms2.line.me/LINE_Developers_Agreement?lang=ja)をよく読み、同意できる場合はチェックボックスにチェックを入れて、［**アカウントの作成**］をクリックします。この作業は、初回ログイン時のみ必要です。
+LINEアカウントまたはビジネスアカウントで[LINE Developersコンソール](https://developers.line.biz/console/)に初めてログインしたら、開発者アカウントを作成します。［**開発者名**］と［**メールアドレス**］を入力します。[LINE開発者契約](https://terms2.line.me/LINE_Developers_Agreement?lang=ja)をよく読み、同意できる場合はチェックボックスにチェックを入れて、［**アカウントを作成**］をクリックします。この作業は、初回ログイン時のみ必要です。
 
-![開発者アカウント作成画面](https://developers.line.biz/media/line-developers-console/developer-registration-01-ja.webp)
+![](https://developers.line.biz/media/line-developers-console/developer-registration-01-ja.webp)
 
 開発者アカウントが作成できたら、開発者アカウント作成完了画面が表示されます。
 
-![開発者アカウント作成完了画面](https://developers.line.biz/media/line-developers-console/developer-registration-02-ja.webp)
+![](https://developers.line.biz/media/line-developers-console/developer-registration-02-ja.webp)
 
 ## アカウントの関係 
 
@@ -113,25 +113,25 @@ LINE Developersサイトへの初回ログイン時にビジネスIDを新規に
 
 ビジネスIDとLINEアカウントの連携は、以下の手順で設定します。
 
-1. LINEアカウントを連携させたいビジネスIDで[LINE Developersコンソール](https://developers.line.biz/console/)にログイン
-1. 画面右上のアイコンをクリック
+1. LINEアカウントを連携させたいビジネスIDで[LINE Developersコンソール](https://developers.line.biz/console/)にログインする
+1. 画面右上のプロフィールアイコンをクリックする
 
-   ![画面右上のアイコンをクリック](https://developers.line.biz/media/line-developers-console/linking-line-account-click-user-icon-ja.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-user-icon-ja.webp)
 
 1. アカウント情報をクリックし、プロフィール画面を開く
 
-   ![アカウント情報をクリック](https://developers.line.biz/media/line-developers-console/linking-line-account-click-account-ja.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-account-ja.webp)
 
-1. ［**ビジネスIDプロフィールに移動**］ボタンをクリックし、ビジネスIDプロフィールに移動
+1. ［**ビジネスIDプロフィールに移動**］ボタンをクリックし、ビジネスIDプロフィールに移動する
 
-   ![ビジネスIDプロフィールに移動ボタンをクリック](https://developers.line.biz/media/line-developers-console/linking-line-account-click-business-id-ja.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-business-id-ja.png)
 
-1. 「LINEアカウント」の「未連携」の横に表示されている連携アイコンをクリック
+1. 「ログイン設定」の「LINEアカウント」欄に「未連携」と表示されていることを確認し、連携アイコンをクリックする
 
-   ![LINEアカウントと連携する](https://developers.line.biz/media/line-developers-console/linking-line-account-click-link-icon-ja.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-link-icon-ja.webp)
 
-1. ビジネスIDと連携させたいLINEアカウントでログイン
-1. LINEアカウントのログインが完了すると、ビジネスIDとLINEアカウントが連携されます
+1. ビジネスIDと連携させたいLINEアカウントでログインする
+1. LINEアカウントのログインが完了すると、ビジネスIDとLINEアカウントが連携される
 
 <!-- note start -->
 
@@ -139,7 +139,7 @@ LINE Developersサイトへの初回ログイン時にビジネスIDを新規に
 
 ビジネスIDと連携させるLINEアカウントは、他のビジネスIDと未連携である必要があります。すでにビジネスIDと連携されているLINEアカウントと連携しようとした場合、「すでに登録されているLINEアカウントです」というメッセージが表示され、連携はできません。
 
-![LINEアカウントが連携済みの場合](https://developers.line.biz/media/line-developers-console/login-account-04-ja.png)
+![](https://developers.line.biz/media/line-developers-console/login-account-04-ja.png)
 
 <!-- note end -->
 
@@ -157,27 +157,27 @@ LINE Developersサイトへの初回ログイン時にビジネスIDを新規に
 
 ビジネスIDとLINEアカウントの連携の解除は、以下の手順で設定します。
 
-1. LINEアカウントとの連携を解除したいビジネスIDで[LINE Developersコンソール](https://developers.line.biz/console/)にログイン
-1. 画面右上のアイコンをクリック
+1. LINEアカウントとの連携を解除したいビジネスIDで[LINE Developersコンソール](https://developers.line.biz/console/)にログインする
+1. 画面右上のプロフィールアイコンをクリックする
 
-   ![画面右上のアイコンをクリック](https://developers.line.biz/media/line-developers-console/linking-line-account-click-user-icon-ja.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-user-icon-ja.webp)
 
 1. アカウント情報をクリックし、プロフィール画面を開く
 
-   ![アカウント情報をクリック](https://developers.line.biz/media/line-developers-console/linking-line-account-click-account-ja.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-account-ja.webp)
 
-1. ［**ビジネスIDプロフィールに移動**］ボタンをクリックし、ビジネスIDプロフィールに移動
+1. ［**ビジネスIDプロフィールに移動**］ボタンをクリックし、ビジネスIDプロフィールに移動する
 
-   ![ビジネスIDプロフィールに移動ボタンをクリック](https://developers.line.biz/media/line-developers-console/linking-line-account-click-business-id-ja.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-business-id-ja.png)
 
-1. 「LINEアカウント」に表示されている削除アイコンをクリック
+1. 「ログイン設定」の「LINEアカウント」欄に表示されている削除アイコンをクリックする
    - ビジネスIDにメールアドレスとパスワード（ビジネスアカウント）を登録していない場合は削除アイコンが表示されません。「メールアドレス」の編集アイコンをクリックし、メールアドレスとパスワードを登録してください。
 
-   ![LINEアカウントとの連携を解除する](https://developers.line.biz/media/line-developers-console/unlink-business-account-with-line-account-ja.png)
+   ![](https://developers.line.biz/media/line-developers-console/unlink-business-account-with-line-account-ja.webp)
 
-1. 確認画面で［**削除**］をクリック
+1. 確認画面で［**削除**］をクリックする
 
-   ![確認画面で削除をクリック](https://developers.line.biz/media/line-developers-console/unlink-business-account-click-delete-ja.png)
+   ![](https://developers.line.biz/media/line-developers-console/unlink-business-account-click-delete-ja.png)
 
 1. ビジネスIDとLINEアカウントの連携が解除される
 

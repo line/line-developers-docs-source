@@ -8,9 +8,9 @@ This page explains how to log in to the LINE Developers Console, create a develo
 
 To log in to the LINE Developers Console, click the **[Log in to Console](https://developers.line.biz/console/)** button in the top-right corner of the [LINE Developers site](https://developers.line.biz/).
 
-![Click Log in to Console](https://developers.line.biz/media/line-developers-console/login-account-02-en.png)
+![](https://developers.line.biz/media/line-developers-console/login-account-02-en.webp)
 
-The Business ID login screen will appear. Choose your login method and log in. You can log in to Business ID with any of the following accounts:
+When the Business ID login screen appears, choose a login method. This guide covers how to log in with the following accounts:
 
 - [LINE account](https://developers.line.biz/en/docs/line-developers-console/login-account/#line-account)
 - [Business account](https://developers.line.biz/en/docs/line-developers-console/login-account/#business-account)
@@ -18,7 +18,7 @@ The Business ID login screen will appear. Choose your login method and log in. Y
 
 For more information about the difference between login methods, see [Business ID login methods](https://help2.line.me/business_id/web/?lang=en&contentId=20011265) in the Help Center.
 
-![](https://developers.line.biz/media/line-developers-console/login-account-01-en.png)
+![](https://developers.line.biz/media/line-developers-console/login-account-01-en.webp)
 
 ### Log in with LINE account 
 
@@ -43,7 +43,7 @@ Once two-factor authentication is executed, the browser used to log in won't req
 
 ### Log in with business account 
 
-When logging in to your Business ID with your business account, use the email address and password registered with your Business ID.
+To log in to your Business ID with your business account, click **Email address** on the login screen and enter the email address and password registered with your Business ID.
 
 ### Log in with Yahoo! JAPAN ID 
 
@@ -55,13 +55,13 @@ For more information about how to log in with your Yahoo! JAPAN ID, see [What ar
 
 ## Create a developer account (only on first login) 
 
-When you first log in to the [LINE Developers Console](https://developers.line.biz/console/) with your LINE account or business account, create a developer account. Enter **Developer name** and **Your email**. Read carefully and agree to the [LINE Developers Agreement](https://terms2.line.me/LINE_Developers_Agreement?lang=en). Click **Create my account**. This step is only required on first login.
+When you first log in to the [LINE Developers Console](https://developers.line.biz/console/) with your LINE account or business account, create a developer account. Enter **Developer name** and **Your email**. Read the [LINE Developers Agreement](https://terms2.line.me/LINE_Developers_Agreement?lang=en) carefully. If you agree, select the checkbox, then click **Create my account**. This step is only required on first login.
 
-![Developer account creation screen](https://developers.line.biz/media/line-developers-console/developer-registration-01-en.webp)
+![](https://developers.line.biz/media/line-developers-console/developer-registration-01-en.webp)
 
 Once the developer account has been created, a screen showing that the developer account has been created will be displayed.
 
-![Developer account creation completion screen](https://developers.line.biz/media/line-developers-console/developer-registration-02-en.webp)
+![](https://developers.line.biz/media/line-developers-console/developer-registration-02-en.webp)
 
 ## Account relationships 
 
@@ -114,21 +114,21 @@ You can only link one Business ID per each LINE account. You can't link multiple
 Follow these steps to link your Business ID with your LINE account:
 
 1. Log in to the [LINE Developers Console](https://developers.line.biz/console/)
-1. Click the icon in the top-right corner of the screen
+1. Click the profile icon in the top-right corner of the screen
 
-   ![Click the icon in the top-right corner of the screen](https://developers.line.biz/media/line-developers-console/linking-line-account-click-user-icon-en.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-user-icon-en.webp)
 
 1. Click the account information, and then open the profile screen
 
-   ![Click account information](https://developers.line.biz/media/line-developers-console/linking-line-account-click-account-en.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-account-en.webp)
 
 1. Click the **Go to Business ID Profile** button to go to your Business ID profile
 
-   ![Click the Go to Business ID profile](https://developers.line.biz/media/line-developers-console/linking-line-account-click-business-id-en.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-business-id-en.png)
 
-1. Click the link icon next to "Unlinked" on the LINE account section
+1. In the "Login settings" section, check that the "LINE account" field shows "Unlinked", then click the link icon
 
-   ![Link to LINE account](https://developers.line.biz/media/line-developers-console/linking-line-account-click-link-icon-en.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-link-icon-en.webp)
 
 1. Log in to the LINE account you want to link your Business ID with
 1. Once login to your LINE account is complete, the LINE account will be linked to the Business ID
@@ -139,7 +139,7 @@ Follow these steps to link your Business ID with your LINE account:
 
 The LINE account that you want to link to your Business ID must not be linked to any other Business ID. If you try to link your Business ID to a LINE account that you've previously linked to any other Business ID, you will see a message that says, "This LINE account is already in use," and you won't be able to link the accounts.
 
-![Link to LINE account](https://developers.line.biz/media/line-developers-console/login-account-04-en.png)
+![](https://developers.line.biz/media/line-developers-console/login-account-04-en.png)
 
 <!-- note end -->
 
@@ -158,26 +158,26 @@ In order to unlink your LINE account from your Business ID, you must register th
 Follow these steps to unlink LINE account from your Business ID:
 
 1. Log in to the [LINE Developers Console](https://developers.line.biz/console/) with the Business ID you want to unlink your LINE account from
-1. Click the icon in the top-right corner of the screen
+1. Click the profile icon in the top-right corner of the screen
 
-   ![Click the icon in the top-right corner of the screen](https://developers.line.biz/media/line-developers-console/linking-line-account-click-user-icon-en.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-user-icon-en.webp)
 
 1. Click the account information, and then open the profile screen
 
-   ![Click account information](https://developers.line.biz/media/line-developers-console/linking-line-account-click-account-en.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-account-en.webp)
 
 1. Click the **Go to Business ID Profile** button to go to your Business ID profile
 
-   ![Click the Go to Business ID Profile](https://developers.line.biz/media/line-developers-console/linking-line-account-click-business-id-en.png)
+   ![](https://developers.line.biz/media/line-developers-console/linking-line-account-click-business-id-en.png)
 
-1. Click the delete icon on the LINE account section
-   - If you haven't registered your email address and password (business account) with your Business ID, the delete icon won't be displayed. Click the edit icon on the email address section and register your email address and password.
+1. In the "Login settings" section, click the delete icon in the "LINE account" field
+   - If you haven't registered your email address and password (business account) with your Business ID, the delete icon won't be displayed. Click the edit icon in the "Email address" field and register your email address and password.
 
-   ![Unlink LINE account](https://developers.line.biz/media/line-developers-console/unlink-business-account-with-line-account-en.png)
+   ![](https://developers.line.biz/media/line-developers-console/unlink-business-account-with-line-account-en.webp)
 
 1. Click **Delete** on the confirmation screen
 
-   ![Click Delete on the confirmation screen](https://developers.line.biz/media/line-developers-console/unlink-business-account-click-delete-en.png)
+   ![](https://developers.line.biz/media/line-developers-console/unlink-business-account-click-delete-en.png)
 
 1. The Business ID and the LINE account are unlinked
 
