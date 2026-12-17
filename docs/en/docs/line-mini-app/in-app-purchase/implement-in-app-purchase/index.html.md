@@ -122,7 +122,7 @@ await liff.iap.createPayment({
 
 When the purchase transaction succeeds, the LINE Platform verifies that the payment was made correctly by checking with the store. When the payment is verified to be correct, the LINE Platform notifies the webhook endpoint of the purchase completion webhook event. For more information on the webhook event that will be notified, see [Purchase complete event](https://developers.line.biz/en/reference/line-mini-app/#purchase-complete-event) in the LINE MINI App API reference.
 
-If the purchase is canceled or the purchase transaction fails, an exception is thrown. Implement error handling as needed.
+If the purchase is canceled, the payment is pending, or the transaction fails, an exception is thrown. A pending payment can still complete after the exception is thrown. Implement error handling as needed. For more information, including examples of possible errors, see [Error response](https://developers.line.biz/en/reference/line-mini-app/#create-payment-error-response) for `liff.iap.createPayment()` in the LINE MINI App API reference.
 
 ```javascript
 try {
@@ -178,21 +178,24 @@ When an account with a tester permission performs a payment process in a Develop
 Users performing test payments must meet all of the following conditions:
 
 - Have [Admin or Tester roles for the relevant LINE MINI App channel](https://developers.line.biz/en/docs/line-mini-app/in-app-purchase/implement-in-app-purchase/#channel-permission)
-- Have [tester permissions for the test payment feature](https://developers.line.biz/en/docs/line-mini-app/in-app-purchase/implement-in-app-purchase/#tester-permission)
+- Have [tester permissions](https://developers.line.biz/en/docs/line-mini-app/in-app-purchase/implement-in-app-purchase/#tester-permission)
+- Have registered a Japanese phone number with the LINE account linked to their developer account
+
+Users who meet these requirements can make test payments from outside Japan. Test payments don't go through the App Store or Google Play, so there are no country or region requirements for their app store accounts.
 
 ### LINE MINI App channel roles 
 
-To use the test payment feature for LINE MINI Apps, you need the Admin role or the Tester role for the LINE MINI App channel. Set permissions in the **Role settings** tab on the [LINE Developers Console](https://developers.line.biz/console/).
+To use the test payment feature for LINE MINI Apps, you need the Admin role or the Tester role for the LINE MINI App channel. Set permissions in the **Roles** tab on the [LINE Developers Console](https://developers.line.biz/console/).
 
 For more information on how to set roles, see [Adding developers, editing roles, and deleting developers on channel](https://developers.line.biz/en/docs/line-developers-console/managing-roles/#role-settings-for-channel) in the LINE Developers Console documentation.
 
 Note that only developers with the Admin role for a channel can add or edit channel roles. For more information on the differences in roles, see [LINE MINI App channel](https://developers.line.biz/en/docs/line-developers-console/managing-roles/#roles-for-channel-line-mini-app) in the LINE Developers Console documentation.
 
-### Tester permissions for the test payment feature 
+### Set tester permissions 
 
-Tester permissions for the test payment feature can be granted to developers who have the Admin role or the Tester role for the relevant LINE MINI App channel. Set tester permissions in the **In-app purchase setup** tab within the **In-app purchase** tab on the LINE Developers Console.
+Set tester permissions for the test payment feature in the **In-app purchase settings** tab within the **In-app purchase** tab on the LINE Developers Console.
 
-For more information on how to set permissions, see [Register testers](https://developers.line.biz/en/docs/line-mini-app/in-app-purchase/iap-settings/#register-testers).
+For more information about the requirements and registration steps, see [Grant tester permissions](https://developers.line.biz/en/docs/line-mini-app/in-app-purchase/iap-settings/#tester-permissions).
 
 ### Test payment procedure
 

@@ -122,7 +122,7 @@ await liff.iap.createPayment({
 
 購入処理が成功すると、LINEプラットフォーム側でストアに問い合わせが行われ、決済が正しく行われたことを検証します。決済が正しく行われたことが検証された場合に、事前に設定されたWebhookのエンドポイントURLに対し、LINEプラットフォームから購入完了のWebhookイベントを通知します。通知されるWebhookイベントについて詳しくは、『LINEミニアプリAPIリファレンス』の「[購入完了イベント](https://developers.line.biz/ja/reference/line-mini-app/#purchase-complete-event)」を参照してください。
 
-購入がキャンセルされた場合や購入処理が失敗した場合は、例外が発生します。必要に応じてエラーハンドリングを実装してください。
+購入がキャンセルされた場合、決済が保留になった場合、または購入処理が失敗した場合は、例外が発生します。保留中の決済は、例外が発生した後に完了することがあります。必要に応じてエラーハンドリングを実装してください。エラーの例について詳しくは、『LINEミニアプリAPIリファレンス』の「[エラーレスポンス](https://developers.line.biz/ja/reference/line-mini-app/#create-payment-error-response)」を参照してください。
 
 ```javascript
 try {
@@ -177,8 +177,11 @@ LINEミニアプリにアプリ内課金機能を組み込むための実装が�
 
 テスト決済を行うユーザーは、次の条件をすべて満たしている必要があります。
 
-- [当該LINEミニアプリチャネルのAdminまたはTester権限](https://developers.line.biz/ja/docs/line-mini-app/in-app-purchase/implement-in-app-purchase/#channel-permission)を持っている
-- [テスト決済機能のテスター権限](https://developers.line.biz/ja/docs/line-mini-app/in-app-purchase/implement-in-app-purchase/#tester-permission)を持っている
+- [当該LINEミニアプリチャネルのAdminまたはTester権限](https://developers.line.biz/ja/docs/line-mini-app/in-app-purchase/implement-in-app-purchase/#channel-permission)を持っている。
+- [テスター権限](https://developers.line.biz/ja/docs/line-mini-app/in-app-purchase/implement-in-app-purchase/#tester-permission)を持っている。
+- 開発者アカウントに連携しているLINEアカウントに、日本の電話番号を登録している。
+
+上記の条件を満たしていれば、日本国外からもテスト決済を行うことができます。また、テスト決済ではApp StoreやGoogle Playの決済処理を利用しないため、ストアアカウントの国や地域に制限はありません。
 
 ### LINEミニアプリチャネルの権限 
 
@@ -188,11 +191,11 @@ LINEミニアプリのテスト決済機能を利用するには、LINEミニア
 
 なお、チャネルの権限を追加／編集できるのは、チャネルのAdmin権限を持つ開発者のみです。権限の違いについて詳しくは、『LINE Developersコンソールドキュメント』の「[LINEミニアプリチャネル](https://developers.line.biz/ja/docs/line-developers-console/managing-roles/#roles-for-channel-line-mini-app)」を参照してください。
 
-### テスト決済機能のテスター権限 
+### テスター権限の設定 
 
-テスト決済機能のテスター権限を付与できる対象は、当該LINEミニアプリチャネルのAdminまたはTester権限を持つ開発者です。テスター権限は、LINE Developersコンソールの［**アプリ内課金**］タブ内にある［**アプリ内課金の設定**］タブで設定します。
+テスト決済機能のテスター権限は、LINE Developersコンソールの［**アプリ内課金**］タブ内にある［**アプリ内課金の設定**］タブで設定します。
 
-設定方法について詳しくは、「[テスターを登録する](https://developers.line.biz/ja/docs/line-mini-app/in-app-purchase/iap-settings/#register-testers)」を参照してください。
+付与条件と登録手順について詳しくは、「[テスター権限を付与する](https://developers.line.biz/ja/docs/line-mini-app/in-app-purchase/iap-settings/#tester-permissions)」を参照してください。
 
 ### テスト決済の手順
 

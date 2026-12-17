@@ -46,24 +46,35 @@ When an account with a tester permission performs a payment process in a Develop
 
 To use the test payment feature, you need tester permissions for the LINE MINI App channel.
 
-### Tester permissions for the test payment feature 
+### Grant tester permissions 
 
-Tester permissions for the test payment feature can be granted to a maximum of 20 accounts that have the Admin role or the Tester role for the LINE MINI App channel.
+You can grant tester permissions for the test payment feature to a developer account that meets both requirements.
 
-The validity period of tester permissions is 30 days.
+- The developer account has the Admin or Tester role for the target LINE MINI App channel.
+- The developer account has a [Business ID linked to a LINE account](https://developers.line.biz/en/docs/line-developers-console/login-account/#link-business-account-with-line-account).
 
-For more information on the actual testing method, see the [Test payment guide](https://developers.line.biz/en/docs/line-mini-app/in-app-purchase/implement-in-app-purchase/#test-payment-guide).
+<!-- note start -->
+
+**Test payments require a Japanese phone number**
+
+To make test payments, you must register a Japanese phone number with the LINE account linked to your developer account.
+
+<!-- note end -->
 
 #### Register testers 
+
+You can grant tester permissions to up to 20 accounts. Tester permissions are valid for 30 days.
 
 The steps for registering testers for the test payment feature are as follows:
 
 1. In the LINE Developers Console, select the target LINE MINI App channel.
 1. Select the **In-app purchase** tab and click **In-app purchase settings**.
-1. From the **Select a tester** dropdown list in the "Tester permission for the test payment feature" section, select the account you wish to register. The dropdown list displays accounts that have already been added in the **Roles** tab of the LINE MINI App channel.
+1. From the **Select a tester** dropdown list in the "Tester permission for the test payment feature" section, select the account you wish to register. The dropdown list displays accounts from the **Roles** tab of the target LINE MINI App channel that meet the [requirements for tester permissions](https://developers.line.biz/en/docs/line-mini-app/in-app-purchase/iap-settings/#tester-permissions).
 1. Click the **Enable** button.
 
 Once registration is complete, the account name, email address, and expiration date are displayed in the list.
+
+For more information about test payment requirements and steps, see [Test payment guide](https://developers.line.biz/en/docs/line-mini-app/in-app-purchase/implement-in-app-purchase/#test-payment-guide).
 
 #### Manage tester permissions 
 
